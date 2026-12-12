@@ -1,0 +1,21 @@
+{
+  "name": "استمارة تقييم الأداء الوظيفي - متوسطة أسبطر",
+  "short_name": "تقييم الأداء",
+  "description": "منظومة تقييم الأداء الوظيفي الرقمية - متوسطة أسبطر 1448هـ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e2e8f0",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
