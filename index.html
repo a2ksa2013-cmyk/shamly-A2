@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تقييم الأداء">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>استمارة تقييم الأداء الوظيفي | متوسطة أسبطر 1448هـ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-light: #0d9488;
+    --secondary: #1e40af;
+    --accent: #d97706;
+    --bg: #eef2f7;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 1020px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    animation: fadeUp 0.4s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Header */
+  .hdr {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: #fff;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hdr-title h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  .hdr-title p {
+    font-size: 12px;
+    opacity: 0.92;
+    font-weight: 500;
+  }
+  .hdr-badges {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .hdr-badge {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .body {
+    padding: 12px 14px;
+  }
+
+  /* Grid Fields */
+  .row {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.3fr) minmax(135px, 1fr) minmax(170px, 1.1fr) auto;
+    gap: 8px;
+    margin-bottom: 8px;
+    align-items: end;
+  }
+  @media (max-width: 820px) {
+    .row { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 500px) {
+    .row { grid-template-columns: 1fr; }
+  }
+
+  .fld {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .fld:focus-within {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
+  }
+  .fld label {
+    display: block;
+    background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 7px 7px 0 0;
+    text-align: center;
+  }
+  .fld select, .fld input[type="text"], .fld input[type="date"] {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    outline: none;
+  }
+  .fld select:focus, .fld input:focus {
+    background: #f8fafc;
+    border-color: var(--primary-light);
+  }
+
+  .date-wrap {
+    display: flex;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .date-wrap input {
+    border: none !important;
+    border-radius: 0 !important;
+    flex: 1;
+    padding: 6px 8px;
+  }
+  .date-wrap #dayLabel {
+    padding: 6px 10px;
+    background: #f1f5f9;
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--primary);
+    white-space: nowrap;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Evidence Section */
+  .ev {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ev-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #fff !important;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 12.5px;
+    text-decoration: none;
+    border: 1px solid #92400e;
+    box-shadow: 0 2px 6px rgba(180, 83, 9, 0.3);
+    white-space: nowrap;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .ev-link:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+  .ev .st {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    padding: 5px 10px;
+  }
+  .ev .st label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  /* Saved Records & Backup Toolbar */
+  .records-bar {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.4fr) auto;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: end;
+  }
+  @media (max-width: 680px) {
+    .records-bar { grid-template-columns: 1fr; }
+  }
+  .backup-tools {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* Table */
+  .bar {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #fff;
+    text-align: center;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 10px;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quick-fill {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: 11px;
+  }
+  .quick-fill button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .quick-fill button:hover {
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  .tw {
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    margin-bottom: 10px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    padding: 6px 4px;
+    text-align: center;
+    border: 1px solid var(--primary-light);
+    font-size: 11.5px;
+  }
+  tbody td {
+    padding: 5px 4px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+  }
+  tbody tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  tbody tr:hover {
+    background: #ecfdf5 !important;
+  }
+  .tr {
+    text-align: right !important;
+    font-weight: 700;
+    padding-right: 10px !important;
+  }
+  .w {
+    font-weight: 800;
+    color: var(--primary);
+  }
+  input[type="radio"] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    transition: transform 0.12s ease;
+  }
+  input[type="radio"]:hover {
+    transform: scale(1.2);
+  }
+
+  /* Summary Box */
+  .sum {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #f0fdfa;
+    border: 1.5px solid #99f6e4;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sum span {
+    color: var(--muted);
+    font-weight: 700;
+    margin-left: 4px;
+  }
+  .sum strong {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .bdg {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .g5 { background: #d1fae5; color: #065f46; }
+  .g4 { background: #ccfbf1; color: #0f766e; }
+  .g3 { background: #e0f2fe; color: #0369a1; }
+  .g2 { background: #fef3c7; color: #92400e; }
+  .g1 { background: #fee2e2; color: #991b1b; }
+
+  .score-flash {
+    animation: flashGreen 0.4s ease;
+  }
+  @keyframes flashGreen {
+    0% { background: #ccfbf1; }
+    100% { background: #f0fdfa; }
+  }
+
+  /* Bottom Signature & Actions */
+  .bot {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .bot .fld {
+    flex: 1;
+    min-width: 170px;
+  }
+  .radio-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    background: #fff;
+    min-height: 36px;
+  }
+  .radio-bar label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .radio-bar label:hover {
+    background: #ecfdf5;
+  }
+
+  .sig-container {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .sig-name {
+    border: none !important;
+    border-radius: 0 !important;
+    background: #f8fafc !important;
+    font-weight: 800 !important;
+    padding: 6px 10px !important;
+    width: 44%;
+    min-width: 120px;
+  }
+  .sig-box {
+    flex: 1;
+    border-right: 1px dashed var(--border);
+    background: #fff;
+    padding: 4px;
+    text-align: center;
+  }
+  #sigPad {
+    width: 100%;
+    height: 58px;
+    cursor: crosshair;
+    display: block;
+    touch-action: none;
+    background: #ffffff;
+    border-radius: 4px;
+  }
+  .sig-tools {
+    margin-top: 3px;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+  }
+  .sig-tools button {
+    padding: 2px 8px;
+    font-size: 11px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .sig-tools button:hover {
+    background: #e2e8f0;
+  }
+
+  .acts {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    padding: 7px 13px;
+    border-radius: 7px;
+    border: none;
+    font-weight: 800;
+    font-size: 12.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-save { background: linear-gradient(135deg, #fbbf24, #d97706); color: #451a03; border: 1px solid #b45309; }
+  .btn-export { background: #0284c7; color: #fff; }
+  .btn-print { background: linear-gradient(90deg, var(--primary-light), var(--secondary)); color: #fff; }
+  .btn-clear { background: #fee2e2; color: #991b1b; }
+  .btn-util { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; font-size: 11.5px; padding: 6px 10px; }
+
+  .ft {
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+  }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;
+    width: min(380px, 92vw);
+  }
+  .toast {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    animation: toastIn 0.25s ease;
+    pointer-events: auto;
+  }
+  .toast.ok { background: linear-gradient(90deg, #0f766e, #059669); }
+  .toast.info { background: linear-gradient(90deg, #0284c7, #2563eb); }
+  .toast.warn { background: linear-gradient(90deg, #d97706, #b45309); }
+  .toast.err { background: linear-gradient(90deg, #dc2626, #b91c1c); }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Preview Modal */
+  .view-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(15, 23, 42, 0.6);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .view-modal.show { display: flex; }
+  .view-card {
+    background: #fff;
+    border-radius: 12px;
+    width: min(760px, 100%);
+    margin: 10px auto 24px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.28);
+    animation: fadeUp 0.25s ease;
+    overflow: hidden;
+  }
+  .view-hd {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 14px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .view-hd h2 { font-size: 18px; font-weight: 800; }
+  .view-close {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .view-bd { padding: 16px; }
+  .view-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 600px) {
+    .view-info { grid-template-columns: 1fr 1fr; }
+  }
+  .view-info div {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .view-info span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+  .view-info strong { font-size: 13.5px; font-weight: 800; color: var(--text); }
+  .view-bd table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .view-bd th { background: var(--primary); color: #fff; padding: 7px 6px; text-align: center; border: 1px solid var(--primary-light); }
+  .view-bd td { padding: 6px; border: 1px solid #e2e8f0; text-align: center; }
+  .view-bd tr:nth-child(even) { background: #f8fafc; }
+  .view-acts {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    padding: 12px;
+    flex-wrap: wrap;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+
+  /* Print Styles */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #fff !important; padding: 0 !important; }
+    body.modal-printing * { visibility: hidden !important; }
+    body.modal-printing .view-modal,
+    body.modal-printing .view-modal * { visibility: visible !important; }
+    body.modal-printing .view-modal {
+      position: static !important;
+      background: #fff !important;
+      padding: 0 !important;
+      display: block !important;
+    }
+    body.modal-printing .view-card {
+      box-shadow: none !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    .view-close, .view-acts, .toast-wrap, .btn, .sig-tools, .quick-fill, .records-bar, .ev-link {
+      display: none !important;
+    }
+    .hdr, .bar, thead th, .ft, .view-hd, .view-bd th {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<div class="wrap">
+  <header class="hdr">
+    <div class="hdr-title">
+      <h1>استمارة تقييم الأداء الوظيفي</h1>
+      <p>وزارة التعليم • الإدارة العامة للتعليم بمنطقة حائل • قطاع الشملي • متوسطة أسبطر</p>
+    </div>
+    <div class="hdr-badges">
+      <span class="hdr-badge">العام الدراسي 1448هـ</span>
+      <span class="hdr-badge" id="savedCountBadge">السجلات: 0</span>
+    </div>
+  </header>
+
+  <main class="body">
+    <!-- Row 1: Staff, Role, Date, Evidence -->
+    <div class="row">
+      <div class="fld">
+        <label for="staffSelect">اسم الموظف</label>
+        <select id="staffSelect" onchange="handleStaffChange();autoSave()">
+          <option value="">-- اختر الموظف --</option>
+          <option value="ممدوح مفرح العنزي" data-role="وكيل مكلف">ممدوح مفرح العنزي</option>
+          <option value="سليمان عوض العنزي" data-role="موجه طلابي">سليمان عوض العنزي</option>
+          <option value="سلمان مبارك العنزي" data-role="معلم">سلمان مبارك العنزي</option>
+          <option value="متعب فريح العنزي" data-role="معلم">متعب فريح العنزي</option>
+          <option value="لافي محمد الحربي" data-role="معلم">لافي محمد الحربي</option>
+          <option value="ابراهيم سالم المتعاني" data-role="معلم">ابراهيم سالم المتعاني</option>
+          <option value="محمد ثفيل العنزي" data-role="معلم">محمد ثفيل العنزي</option>
+          <option value="عطا الله مطر المعاشي" data-role="معلم">عطا الله مطر المعاشي</option>
+          <option value="تركي سالم الشمري" data-role="معلم">تركي سالم الشمري</option>
+          <option value="عبدالغني حسن الجهني" data-role="معلم">عبدالغني حسن الجهني</option>
+          <option value="عبدالمهيمن نايف الشمري" data-role="معلم">عبدالمهيمن نايف الشمري</option>
+          <option value="فهد خليفة العنزي" data-role="معلم">فهد خليفة العنزي</option>
+          <option value="ماجد عيد الشمري" data-role="معلم">ماجد عيد الشمري</option>
+          <option value="محمد فرحان العنزي" data-role="معلم">محمد فرحان العنزي</option>
+          <option value="عياش الاسمر العنزي" data-role="مدير">عياش الاسمر العنزي</option>
+        </select>
+      </div>
+
+      <div class="fld">
+        <label for="jobTitleSelect">مسمى الوظيفة</label>
+        <select id="jobTitleSelect" onchange="autoSave()">
+          <option value="">-- اختر المسمى --</option>
+          <option value="مدير">مدير</option>
+          <option value="وكيل">وكيل</option>
+          <option value="وكيل مكلف">وكيل مكلف</option>
+          <option value="موجه طلابي">موجه طلابي</option>
+          <option value="رائد نشاط">رائد نشاط</option>
+          <option value="معلم">معلم</option>
+          <option value="محضر مختبر">محضر مختبر</option>
+          <option value="مساعد إداري">مساعد إداري</option>
+        </select>
+      </div>
+
+      <div class="fld">
+        <label for="evalDate">التاريخ واليوم</label>
+        <div class="date-wrap">
+          <input type="date" id="evalDate" onchange="updateDay();handleDateChange();autoSave()">
+          <span id="dayLabel">—</span>
+        </div>
+      </div>
+
+      <div class="ev">
+        <a class="ev-link" href="https://drive.google.com/drive/folders/1SGZsYK84aczU_EEVdhMIwfwhWKwTSCWo" target="_blank" rel="noopener noreferrer">📂 ملف الشواهد</a>
+        <div class="st" title="حالة إرفاق الشواهد">
+          <label><input type="radio" name="evidenceStatus" value="تم" onchange="autoSave()"> تم</label>
+          <label><input type="radio" name="evidenceStatus" value="لم يتم" onchange="autoSave()" checked> لم يتم</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Saved Records & JSON Backup/Restore -->
+    <div class="records-bar">
+      <div class="fld">
+        <label for="savedRecords">التقييمات المحفوظة (الأرشيف المحلي)</label>
+        <select id="savedRecords" onchange="loadSelectedRecord()">
+          <option value="">-- اختر تقييماً محفوظاً --</option>
+        </select>
+      </div>
+      <div class="backup-tools">
+        <button type="button" class="btn btn-util" onclick="deleteSelectedRecord()" title="حذف التقييم المحدد من الأرشيف">🗑️ حذف المحدد</button>
+        <button type="button" class="btn btn-util" onclick="exportBackupJSON()" title="تصدير جميع السجلات كملف نسخ احتياطي">⬇️ تصدير نسخة</button>
+        <button type="button" class="btn btn-util" onclick="document.getElementById('importFile').click()" title="استيراد سجلات محفوظة سابقاً">⬆️ استيراد نسخة</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackupJSON(event)">
+      </div>
+    </div>
+
+    <!-- Criteria Table -->
+    <div class="bar">
+      <span>عناصر تقييم الأداء الوظيفي (11 معيارًا)</span>
+      <div class="quick-fill">
+        <span>تعبئة سريعة:</span>
+        <button type="button" onclick="fillAll(5)">الكل 5</button>
+        <button type="button" onclick="fillAll(4)">الكل 4</button>
+        <button type="button" onclick="fillAll(3)">الكل 3</button>
+      </div>
+    </div>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px">م</th>
+            <th>عنصر التقييم</th>
+            <th style="width:48px">الوزن</th>
+            <th style="width:52px">5 مثالي</th>
+            <th style="width:52px">4 تخطى</th>
+            <th style="width:52px">3 وافق</th>
+            <th style="width:52px">2 بحاجة</th>
+            <th style="width:62px">1 غ مرضي</th>
+          </tr>
+        </thead>
+        <tbody id="criteriaBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Summary Bar -->
+    <div class="sum" id="summaryBar">
+      <div><span>الأوزان:</span> <strong>100%</strong></div>
+      <div><span>الدرجة الموزونة:</span> <strong id="totalScore">0.00/5</strong></div>
+      <div><span>النسبة المئوية:</span> <strong id="percent">—</strong></div>
+      <div><span>الإنجاز:</span> <strong id="completion">0/11</strong></div>
+      <div><span>التقدير العام:</span> <strong id="grade" class="bdg">غير مكتمل</strong></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700">
+        <span>المستوى:</span>
+        <label><input type="radio" name="finalGrade" value="5" id="fg5" onchange="autoSave()"> 5</label>
+        <label><input type="radio" name="finalGrade" value="4" id="fg4" onchange="autoSave()"> 4</label>
+        <label><input type="radio" name="finalGrade" value="3" id="fg3" onchange="autoSave()"> 3</label>
+        <label><input type="radio" name="finalGrade" value="2" id="fg2" onchange="autoSave()"> 2</label>
+        <label><input type="radio" name="finalGrade" value="1" id="fg1" onchange="autoSave()"> 1</label>
+      </div>
+    </div>
+
+    <!-- Bottom Signature, Decision & Action Buttons -->
+    <div class="bot">
+      <div class="fld" style="min-width:250px;flex:1.4">
+        <label>مدير المدرسة / التوقيع الإلكتروني</label>
+        <div class="sig-container">
+          <input type="text" id="principalName" class="sig-name" value="عياش الأسمر العنزي" readonly>
+          <div class="sig-box">
+            <canvas id="sigPad"></canvas>
+            <div class="sig-tools">
+              <button type="button" onclick="clearSig()">مسح التوقيع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fld" style="min-width:170px">
+        <label>✓ اعتماد التقييم</label>
+        <div class="radio-bar">
+          <label><input type="radio" name="principalDecision" value="تم" onchange="autoSave()"> تم</label>
+          <label><input type="radio" name="principalDecision" value="لم يتم" onchange="autoSave()" checked> لم يتم</label>
+        </div>
+      </div>
+
+      <div class="acts">
+        <button type="button" class="btn btn-save" onclick="saveData()">💎 حفظ التقييم</button>
+        <button type="button" class="btn btn-export" onclick="openInBrowser()">👁️ معاينة التقرير</button>
+        <button type="button" class="btn btn-print" onclick="printForm()">🖨️ طباعة / PDF</button>
+        <button type="button" class="btn btn-clear" onclick="clearData()">🗑️ مسح النموذج</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ft">
+    إعداد وتصميم: مدير متوسطة أسبطر • عياش الأسمر العنزي • قطاع الشملي • 1448هـ
+  </footer>
+</div>
+
+<!-- Preview & Print Modal -->
+<div class="view-modal" id="viewModal" onclick="if(event.target===this)closeView()">
+  <div class="view-card" id="viewCard"></div>
+</div>
+
+<script>
+  const STORAGE_KEY = "asbatar_eval_form_v2";
+  const RECORDS_KEY = STORAGE_KEY + "_records";
+  const SIGNATURE_KEY = STORAGE_KEY + "_sig";
+
+  const criteriaData = [
+    { id: 1, title: "أداء الواجبات الوظيفية", weight: 10 },
+    { id: 2, title: "التفاعل مع المجتمع المهني", weight: 10 },
+    { id: 3, title: "التفاعل مع أولياء الأمور", weight: 10 },
+    { id: 4, title: "التنويع في استراتيجيات التدريس", weight: 10 },
+    { id: 5, title: "تحسين نتائج المتعلمين", weight: 10 },
+    { id: 6, title: "إعداد وتنفيذ خطة التعلم", weight: 10 },
+    { id: 7, title: "توظيف تقنيات ووسائل التعلم", weight: 10 },
+    { id: 8, title: "تهيئة بيئة تعليمية", weight: 5 },
+    { id: 9, title: "الإدارة الصفية", weight: 5 },
+    { id: 10, title: "تحليل نتائج المتعلمين وتشخيصهم", weight: 10 },
+    { id: 11, title: "تنوع أساليب التقويم", weight: 10 }
+  ];
+
+  let activeStaff = "";
+
+  function renderCriteria() {
+    const tb = document.getElementById("criteriaBody");
+    tb.innerHTML = criteriaData.map((item, i) => `
+      <tr>
+        <td style="font-weight:800">${item.id}</td>
+        <td class="tr">${item.title}</td>
+        <td class="w">${item.weight}%</td>
+        <td><input type="radio" name="s${i}" value="5" onchange="calc();autoSave()"></td>
+        <td><input type="radio" name="s${i}" value="4" onchange="calc();autoSave()"></td>
+        <td><input type="radio" name="s${i}" value="3" onchange="calc();autoSave()"></td>
+        <td><input type="radio" name="s${i}" value="2" onchange="calc();autoSave()"></td>
+        <td><input type="radio" name="s${i}" value="1" onchange="calc();autoSave()"></td>
+      </tr>
+    `).join("");
+  }
+
+  function fillAll(val) {
+    criteriaData.forEach((_, i) => {
+      const r = document.querySelector(`input[name="s${i}"][value="${val}"]`);
+      if (r) r.checked = true;
+    });
+    calc();
+    autoSave();
+    showMsg(`تم تعبئة جميع العناصر بالدرجة (${val})`, "info");
+  }
+
+  function calc() {
+    let total = 0, completed = 0;
+    criteriaData.forEach((item, i) => {
+      const c = document.querySelector(`input[name="s${i}"]:checked`);
+      if (c) {
+        total += (+c.value * item.weight) / 100;
+        completed++;
+      }
+    });
+
+    const isComplete = completed === criteriaData.length;
+    const pct = (total / 5) * 100;
+
+    document.getElementById("totalScore").textContent = total.toFixed(2) + "/5";
+    document.getElementById("percent").textContent = isComplete ? pct.toFixed(1) + "%" : "—";
+    document.getElementById("completion").textContent = `${completed}/${criteriaData.length}`;
+
+    let gradeText = "غير مكتمل", cls = "", fg = 0;
+    if (isComplete) {
+      if (pct >= 90) { gradeText = "مثالي"; cls = "g5"; fg = 5; }
+      else if (pct >= 80) { gradeText = "تخطى"; cls = "g4"; fg = 4; }
+      else if (pct >= 70) { gradeText = "وافق"; cls = "g3"; fg = 3; }
+      else if (pct >= 60) { gradeText = "بحاجة"; cls = "g2"; fg = 2; }
+      else { gradeText = "غير مرضي"; cls = "g1"; fg = 1; }
+    }
+
+    const gradeEl = document.getElementById("grade");
+    gradeEl.textContent = gradeText;
+    gradeEl.className = "bdg " + cls;
+
+    document.querySelectorAll('input[name="finalGrade"]').forEach(r => r.checked = false);
+    if (fg) {
+      const r = document.getElementById("fg" + fg);
+      if (r) r.checked = true;
+    }
+
+    const sum = document.getElementById("summaryBar");
+    if (sum) {
+      sum.classList.remove("score-flash");
+      void sum.offsetWidth;
+      sum.classList.add("score-flash");
+    }
+  }
+
+  function resetEvaluationScores() {
+    criteriaData.forEach((_, i) => {
+      document.querySelectorAll(`input[name="s${i}"]`).forEach(r => r.checked = false);
+    });
+    document.querySelectorAll('input[name="evidenceStatus"]').forEach(r => r.checked = r.value === "لم يتم");
+    document.querySelectorAll('input[name="principalDecision"]').forEach(r => r.checked = r.value === "لم يتم");
+    calc();
+  }
+
+  function restoreMatchingRecord() {
+    const staff = document.getElementById("staffSelect").value;
+    const date = document.getElementById("evalDate").value;
+    if (!staff || !date) return false;
+    const record = readRecords().find(r => r.id === staff + "__" + date);
+    if (!record) return false;
+    applyData(record);
+    activeStaff = record.staff || "";
+    if (record.signature) restoreSignature(record.signature);
+    const select = document.getElementById("savedRecords");
+    if (select) select.value = encodeURIComponent(record.id);
+    showMsg("تم تحميل التقييم المحفوظ مسبقاً لهذا الموظف", "info");
+    return true;
+  }
+
+  function handleStaffChange() {
+    const s = document.getElementById("staffSelect");
+    const j = document.getElementById("jobTitleSelect");
+    const opt = s.options[s.selectedIndex];
+    if (s.value && opt && opt.dataset.role) {
+      j.value = opt.dataset.role;
+    }
+    if (activeStaff && activeStaff !== s.value) {
+      if (!restoreMatchingRecord()) {
+        resetEvaluationScores();
+        const select = document.getElementById("savedRecords");
+        if (select) select.value = "";
+      }
+    } else if (s.value) {
+      restoreMatchingRecord();
+    }
+    activeStaff = s.value;
+  }
+
+  function handleDateChange() {
+    if (!restoreMatchingRecord()) {
+      const select = document.getElementById("savedRecords");
+      if (select) select.value = "";
+    }
+  }
+
+  function collectData() {
+    const scores = {};
+    criteriaData.forEach((_, i) => {
+      const c = document.querySelector(`input[name="s${i}"]:checked`);
+      if (c) scores[i] = c.value;
+    });
+    const ev = document.querySelector('input[name="evidenceStatus"]:checked');
+    const fg = document.querySelector('input[name="finalGrade"]:checked');
+    const dec = document.querySelector('input[name="principalDecision"]:checked');
+    return {
+      staff: document.getElementById("staffSelect").value,
+      job: document.getElementById("jobTitleSelect").value,
+      date: document.getElementById("evalDate").value,
+      evidenceStatus: ev ? ev.value : "لم يتم",
+      scores,
+      finalGrade: fg ? fg.value : "",
+      decision: dec ? dec.value : "لم يتم",
+      principalName: document.getElementById("principalName").value || "عياش الأسمر العنزي"
+    };
+  }
+
+  function applyData(d) {
+    if (!d) return;
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.getElementById("staffSelect").value = d.staff || "";
+    document.getElementById("jobTitleSelect").value = d.job || "";
+    if (d.date) document.getElementById("evalDate").value = d.date;
+
+    const evVal = d.evidenceStatus || "لم يتم";
+    const evRadio = [...document.querySelectorAll('input[name="evidenceStatus"]')].find(x => x.value === evVal);
+    if (evRadio) evRadio.checked = true;
+
+    if (d.scores) {
+      Object.keys(d.scores).forEach(i => {
+        const r = document.querySelector(`input[name="s${i}"][value="${d.scores[i]}"]`);
+        if (r) r.checked = true;
+      });
+    }
+
+    const decVal = d.decision || "لم يتم";
+    const decRadio = [...document.querySelectorAll('input[name="principalDecision"]')].find(x => x.value === decVal);
+    if (decRadio) decRadio.checked = true;
+
+    if (d.principalName) document.getElementById("principalName").value = d.principalName;
+    updateDay();
+    calc();
+  }
+
+  function readRecords() {
+    try {
+      const val = JSON.parse(localStorage.getItem(RECORDS_KEY) || "[]");
+      return Array.isArray(val) ? val : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function updateSavedRecords() {
+    const select = document.getElementById("savedRecords");
+    const badge = document.getElementById("savedCountBadge");
+    const records = readRecords().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+    if (badge) badge.textContent = `السجلات: ${records.length}`;
+    if (!select) return;
+
+    const current = select.value;
+    select.innerHTML = '<option value="">-- اختر تقييماً محفوظاً --</option>' + records.map(r => {
+      const scoreInfo = r.finalScore ? ` (${r.finalScore})` : "";
+      return `<option value="${encodeURIComponent(r.id)}">${escapeHTML(r.staff || "موظف")} — ${escapeHTML(r.date || "")}${escapeHTML(scoreInfo)}</option>`;
+    }).join("");
+
+    if (current && records.some(r => r.id === decodeURIComponent(current))) {
+      select.value = current;
+    }
+  }
+
+  function saveData() {
+    const d = collectData();
+    if (!d.staff || !d.job || !d.date) {
+      showMsg("يرجى اختيار اسم الموظف والمسمى الوظيفي والتاريخ أولاً", "warn");
+      return;
+    }
+    try {
+      const records = readRecords();
+      const id = d.staff + "__" + d.date;
+      const record = {
+        ...d,
+        id,
+        finalScore: document.getElementById("totalScore").textContent,
+        gradeText: document.getElementById("grade").textContent,
+        savedAt: Date.now(),
+        signature: getSigDataUrl()
+      };
+      const idx = records.findIndex(r => r.id === id);
+      if (idx >= 0) records[idx] = record;
+      else records.push(record);
+
+      localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+      updateSavedRecords();
+
+      const select = document.getElementById("savedRecords");
+      if (select) select.value = encodeURIComponent(id);
+      showMsg("✓ تم حفظ التقييم في الأرشيف بنجاح", "ok");
+    } catch (e) {
+      showMsg("تعذر الحفظ؛ مساحة التخزين في المتصفح ممتلئة", "err");
+    }
+  }
+
+  function deleteSelectedRecord() {
+    const select = document.getElementById("savedRecords");
+    if (!select || !select.value) {
+      showMsg("اختر تقييماً محفوظاً من القائمة لحذفه", "warn");
+      return;
+    }
+    const id = decodeURIComponent(select.value);
+    if (!confirm("هل تريد حذف هذا التقييم المحفوظ نهائياً من الأرشيف؟")) return;
+    const records = readRecords().filter(r => r.id !== id);
+    localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+    updateSavedRecords();
+    showMsg("تم حذف التقييم من الأرشيف", "info");
+  }
+
+  function exportBackupJSON() {
+    const records = readRecords();
+    if (!records.length) {
+      showMsg("لا توجد سجلات محفوظة لتصديرها", "warn");
+      return;
+    }
+    const payload = {
+      school: "متوسطة أسبطر - قطاع الشملي",
+      year: "1448هـ",
+      exportedAt: new Date().toISOString(),
+      records
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `تقييمات_متوسطة_أسبطر_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showMsg("✓ تم تصدير ملف النسخة الاحتياطية", "ok");
+  }
+
+  function importBackupJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        const imported = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+        if (!imported) throw new Error("تنسيق غير صالح");
+
+        const existing = readRecords();
+        const map = new Map(existing.map(r => [r.id, r]));
+        imported.forEach(r => {
+          if (r && r.id && r.staff) map.set(r.id, r);
+        });
+        localStorage.setItem(RECORDS_KEY, JSON.stringify(Array.from(map.values())));
+        updateSavedRecords();
+        showMsg(`✓ تم استيراد ودمج (${imported.length}) سجل بنجاح`, "ok");
+      } catch (err) {
+        showMsg("تعذر قراءة الملف؛ تأكد أنه ملف نسخة احتياطية صحيح", "err");
+      }
+      event.target.value = "";
+    };
+    reader.readAsText(file);
+  }
+
+  function loadSelectedRecord() {
+    const select = document.getElementById("savedRecords");
+    if (!select || !select.value) return;
+    const id = decodeURIComponent(select.value);
+    const record = readRecords().find(r => r.id === id);
+    if (!record) {
+      showMsg("لم يتم العثور على التقييم", "err");
+      return;
+    }
+    applyData(record);
+    activeStaff = record.staff || "";
+    if (record.signature) restoreSignature(record.signature);
+    autoSave();
+    showMsg("تم استرجاع التقييم المحفوظ", "info");
+  }
+
+  function autoSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+    } catch (e) {}
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const draft = JSON.parse(raw);
+        applyData(draft);
+        activeStaff = draft.staff || "";
+      }
+    } catch (e) {}
+    updateSavedRecords();
+  }
+
+  function clearData() {
+    if (!confirm("هل تريد تفريغ حقول النموذج الحالي؟ (ستبقى التقييمات المحفوظة في الأرشيف)")) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
+    document.getElementById("staffSelect").value = "";
+    document.getElementById("jobTitleSelect").value = "";
+    document.getElementById("savedRecords").value = "";
+    activeStaff = "";
+    resetEvaluationScores();
+    showMsg("تم تفريغ النموذج الحالي", "info");
+  }
+
+  function escapeHTML(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[ch]));
+  }
+
+  function openInBrowser() {
+    const d = collectData();
+    const dayNames = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    let dayStr = "";
+    if (d.date) {
+      try {
+        dayStr = " (" + dayNames[new Date(d.date + "T12:00:00").getDay()] + ")";
+      } catch (e) {}
+    }
+
+    const scoresRows = criteriaData.map((item, i) => {
+      const s = d.scores[i] || "—";
+      const weighted = d.scores[i] ? ((+d.scores[i] * item.weight) / 100).toFixed(2) : "—";
+      return `<tr>
+        <td style="font-weight:700">${item.id}</td>
+        <td style="text-align:right;padding-right:10px;font-weight:700">${item.title}</td>
+        <td>${item.weight}%</td>
+        <td style="font-weight:800;color:#0f766e">${s}</td>
+        <td style="font-weight:700;color:#1e40af">${weighted}</td>
+      </tr>`;
+    }).join("");
+
+    const card = document.getElementById("viewCard");
+    const modal = document.getElementById("viewModal");
+    if (!card || !modal) return;
+
+    const sig = getSigDataUrl();
+    const sigHtml = sig
+      ? `<div style="margin-top:14px;text-align:center">
+           <div style="font-size:12px;font-weight:700;margin-bottom:4px;color:#475569">توقيع مدير المدرسة</div>
+           <img src="${sig}" alt="توقيع المدير" style="max-height:68px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;padding:4px">
+           <div style="font-size:12.5px;font-weight:800;margin-top:4px">${escapeHTML(d.principalName)}</div>
+         </div>`
+      : `<div style="margin-top:16px;text-align:center;font-size:12.5px;color:#64748b;font-weight:700">
+           توقيع مدير المدرسة (${escapeHTML(d.principalName)}): ........................................
+         </div>`;
+
+    card.innerHTML = `
+      <div class="view-hd">
+        <button type="button" class="view-close" onclick="closeView()" aria-label="إغلاق">×</button>
+        <h2>استمارة تقييم الأداء الوظيفي</h2>
+        <div style="font-size:12px;opacity:.92;margin-top:3px">متوسطة أسبطر • قطاع الشملي • العام الدراسي 1448هـ</div>
+      </div>
+      <div class="view-bd">
+        <div class="view-info">
+          <div><span>اسم الموظف</span><strong>${escapeHTML(d.staff || "—")}</strong></div>
+          <div><span>مسمى الوظيفة</span><strong>${escapeHTML(d.job || "—")}</strong></div>
+          <div><span>التاريخ واليوم</span><strong>${escapeHTML(d.date || "—")}${dayStr}</strong></div>
+          <div><span>ملف الشواهد</span><strong>${escapeHTML(d.evidenceStatus || "—")}</strong></div>
+          <div><span>مدير المدرسة</span><strong>${escapeHTML(d.principalName)}</strong></div>
+          <div><span>حالة الاعتماد</span><strong>${escapeHTML(d.decision || "—")}</strong></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:36px">م</th>
+              <th>عنصر التقييم</th>
+              <th style="width:56px">الوزن</th>
+              <th style="width:56px">الدرجة</th>
+              <th style="width:70px">الموزونة</th>
+            </tr>
+          </thead>
+          <tbody>${scoresRows}</tbody>
+        </table>
+        <div style="display:flex;justify-content:space-around;background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;padding:8px;margin-top:10px;font-weight:800;color:#0f766e;flex-wrap:wrap;gap:6px">
+          <span>الدرجة النهائية: ${document.getElementById("totalScore").textContent}</span>
+          <span>النسبة المئوية: ${document.getElementById("percent").textContent}</span>
+          <span>التقدير العام: ${escapeHTML(document.getElementById("grade").textContent)}</span>
+        </div>
+        ${sigHtml}
+      </div>
+      <div class="view-acts">
+        <button type="button" class="btn btn-print" onclick="triggerModalPrint()">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-clear" onclick="closeView()">إغلاق المعاينة</button>
+      </div>
+    `;
+
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeView() {
+    const m = document.getElementById("viewModal");
+    if (m) m.classList.remove("show");
+    document.body.classList.remove("modal-printing");
+    document.body.style.overflow = "";
+  }
+
+  function triggerModalPrint() {
+    document.body.classList.add("modal-printing");
+    window.print();
+  }
+
+  window.addEventListener("afterprint", () => {
+    document.body.classList.remove("modal-printing");
+  });
+
+  function printForm() {
+    openInBrowser();
+    setTimeout(() => {
+      triggerModalPrint();
+    }, 350);
+  }
+
+  /* Signature Pad */
+  function initSig() {
+    const c = document.getElementById("sigPad");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+
+    function resize() {
+      const rect = c.getBoundingClientRect();
+      const w = rect.width || c.offsetWidth || 180;
+      const h = 58;
+      c.width = w * ratio;
+      c.height = h * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.strokeStyle = "#0f766e";
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
+
+    resize();
+    window.addEventListener("resize", () => {
+      const saved = getSigDataUrl();
+      resize();
+      if (saved) restoreSignature(saved);
+    });
+
+    let drawing = false;
+    function pos(e) {
+      const r = c.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - r.left, y: clientY - r.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const p = pos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = pos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      if (drawing) {
+        drawing = false;
+        autoSaveSig();
+      }
+    }
+
+    c.addEventListener("mousedown", startDraw);
+    c.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    c.addEventListener("touchstart", startDraw, { passive: false });
+    c.addEventListener("touchmove", moveDraw, { passive: false });
+    c.addEventListener("touchend", endDraw);
+
+    try {
+      const saved = localStorage.getItem(SIGNATURE_KEY);
+      if (saved) restoreSignature(saved);
+    } catch (e) {}
+  }
+
+  function restoreSignature(dataUrl) {
+    const c = document.getElementById("sigPad");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    const rect = c.getBoundingClientRect();
+    const w = rect.width || c.offsetWidth || 180;
+    ctx.clearRect(0, 0, c.width, c.height);
+    if (!dataUrl) {
+      try { localStorage.removeItem(SIGNATURE_KEY); } catch (e) {}
+      return;
+    }
+    const img = new Image();
+    img.onload = function() {
+      ctx.drawImage(img, 0, 0, w, 58);
+      autoSaveSig();
+    };
+    img.src = dataUrl;
+  }
+
+  function clearSig() {
+    const c = document.getElementById("sigPad");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    try { localStorage.removeItem(SIGNATURE_KEY); } catch (e) {}
+    showMsg("تم مسح التوقيع", "info");
+  }
+
+  function autoSaveSig() {
+    try {
+      const url = getSigDataUrl();
+      if (url) localStorage.setItem(SIGNATURE_KEY, url);
+    } catch (e) {}
+  }
+
+  function getSigDataUrl() {
+    try {
+      const c = document.getElementById("sigPad");
+      if (!c) return "";
+      const ctx = c.getContext("2d");
+      const pix = ctx.getImageData(0, 0, c.width, c.height).data;
+      for (let i = 3; i < pix.length; i += 4) {
+        if (pix[i] > 0) return c.toDataURL("image/png");
+      }
+      return "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function updateDay() {
+    const d = document.getElementById("evalDate");
+    const lab = document.getElementById("dayLabel");
+    if (!d || !lab) return;
+    if (!d.value) {
+      lab.textContent = "—";
+      return;
+    }
+    const dayNames = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    lab.textContent = dayNames[new Date(d.value + "T12:00:00").getDay()];
+  }
+
+  function showMsg(t, type = "ok") {
+    const wrap = document.getElementById("toastWrap");
+    if (!wrap) return;
+    const el = document.createElement("div");
+    el.className = "toast " + type;
+    el.textContent = t;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transition = "opacity 0.3s";
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 300);
+    }, 2600);
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const dateInput = document.getElementById("evalDate");
+    if (!dateInput.value) {
+      const now = new Date();
+      dateInput.value = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+    renderCriteria();
+    initSig();
+    loadData();
+    updateDay();
+    if (!localStorage.getItem(STORAGE_KEY)) calc();
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
