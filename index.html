@@ -47,6 +47,63 @@ canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;
 @media(max-width:560px){body{font-size:16px}header h1{font-size:22px}.scores{grid-template-columns:repeat(5,1fr);gap:4px}.scores label{font-size:14px;padding:6px 1px}.fld{flex-basis:150px}}
 @media print{body{background:#fff}.wrap>*{display:none!important}#printArea{display:block!important}.modal{display:none!important}}
 #printArea{display:none}
+/* v9: نموذج رسمي مدمج مشابه للنسخة الأولى — شاشة واحدة، تكبير بالقرص مسموح */
+html,body{height:100vh;height:100dvh;overflow:hidden}
+body{font-size:12.5px;line-height:1.35;padding:4px}
+.wrap{max-width:1120px;height:100%;margin:0 auto;padding:0;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(15,23,42,.12);display:flex;flex-direction:column;overflow:hidden}
+header{border-radius:0;padding:5px 10px;gap:6px;flex-shrink:0;flex-wrap:nowrap}
+header h1{font-size:15px;white-space:nowrap}header .sub{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{padding:1px 8px;font-size:10.5px;white-space:nowrap}
+#updateBar{margin:4px;padding:5px;font-size:12px;flex-shrink:0}
+.card{border-radius:0;padding:6px 8px;margin-top:0;box-shadow:none}
+#appView{flex:1;min-height:0;display:flex;flex-direction:column}
+#appView>section{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tabs{margin-top:0;gap:3px;padding:4px 6px 0;flex-wrap:nowrap;overflow-x:auto;flex-shrink:0}
+.tabs button{flex:1 0 auto;padding:4px 8px;min-height:30px;font-size:12px;border-radius:7px;white-space:nowrap}
+.row{gap:5px}.fld{flex:1 1 140px}.fld label{font-size:11px;margin-bottom:1px;background:linear-gradient(90deg,#0d9488,#1e40af);color:#fff;padding:1px 6px;border-radius:5px 5px 0 0;text-align:center}
+input,select,textarea{padding:3px 6px;border:1px solid #cbd5e1;border-radius:0 0 5px 5px;min-height:28px;font-size:12.5px;font-weight:700}
+.btn{padding:4px 10px;min-height:30px;border-radius:7px;font-size:12.5px}
+.login{max-width:440px;margin:10px auto;width:calc(100% - 16px);overflow-y:auto}
+.login h2{font-size:17px}.pin{font-size:24px;min-height:40px}.pinslots span{width:30px;height:36px;font-size:20px}
+#tab-eval h2{font-size:14px;margin:0 0 4px}
+.sum{gap:4px}.sum div{flex:1 1 70px;padding:2px 4px;border-radius:6px;font-size:11.5px;line-height:1.3}
+.sum strong{font-size:13px}
+.crit{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:5px;border:1px solid #cbd5e1;border-radius:0;padding:2px 6px;margin-top:-1px;background:#fff}
+.crit:nth-child(even){background:#f0fdfa}
+.crit h3{font-size:12.5px;line-height:1.3}.crit .w{font-size:11px}
+.scores{display:flex;gap:2px;margin-top:0}
+.scores label{width:52px;min-height:30px;padding:3px 0;border:1px solid #cbd5e1;border-radius:5px;font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.scores input{width:13px;height:13px}
+.ev{margin-top:0;gap:3px;flex-wrap:nowrap}
+.ev .st{padding:2px 7px;font-size:11px;white-space:nowrap}
+.ev .btn{padding:3px 7px;min-height:28px;font-size:11.5px;white-space:nowrap}
+canvas#sig{height:52px;border-width:1px;border-radius:6px}
+.small{font-size:11.5px}.credit{font-size:10.5px;padding:2px;flex-shrink:0}
+.rec{padding:6px;margin-top:5px;border-radius:8px}
+table th,table td{padding:3px 5px;font-size:12px}
+.modal .box{padding:12px}.yn button{font-size:18px;padding:10px}
+@media(max-width:560px){body{font-size:12px;padding:2px}header h1{font-size:13.5px}header .sub{display:none}.crit{grid-template-columns:1fr auto;grid-template-areas:"t ev" "s s"}.crit h3{grid-area:t}.crit .scores{grid-area:s}.scores label{flex:1;width:auto}.crit .ev{grid-area:ev}.fld{flex-basis:120px}}
+@media(max-width:560px) and (min-height:700px){.crit{grid-template-columns:1fr auto auto;grid-template-areas:none}.crit h3,.crit .scores,.crit .ev{grid-area:auto}.scores label{flex:none;width:44px}}
+
+/* v9b ضبط صف البند كجدول رسمي */
+header h1{font-size:13px}.badge{padding:1px 6px;font-size:10px}
+.tabs button{font-size:11px;padding:3px 5px}
+.sum div{flex:1 1 0;min-width:0}
+.crit{grid-template-columns:minmax(96px,1fr) auto auto}
+.scores label{width:31px;font-size:12px}
+.scores input{width:11px;height:11px}
+.ev .st{padding:2px 5px}.ev .btn{padding:3px 6px}
+@media(max-width:560px) and (min-height:700px){.scores label{width:31px}}
+@media(max-width:380px){.scores label{width:27px}.crit{grid-template-columns:minmax(78px,1fr) auto auto;padding:2px 4px;gap:3px}}
+
+/* v9c ضغط إضافي لشاشة واحدة */
+#tab-eval h2{display:none}
+.credit{display:none}
+.crit{padding:1px 5px}.scores label{min-height:26px;padding:2px 0}
+canvas#sig{height:40px}
+@media(max-width:560px){.fld{flex-basis:105px}input,select{min-height:26px}.btn{min-height:27px;padding:3px 7px}}
+
+@media(max-width:380px){.scores label{width:24px;font-size:11px}.crit h3{font-size:11.5px}.ev .st{font-size:10px;padding:1px 4px}.tabs button{font-size:10px;padding:3px 3px}header h1{font-size:12px}}
 </style></head><body>
 <div id="toast"></div><div class="wrap">
 <header><div><h1>استمارة تقييم الأداء الوظيفي</h1><div class="sub">وزارة التعليم • تعليم حائل • قطاع الشملي • متوسطة اسبطر</div></div>
@@ -59,7 +116,7 @@ canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;
 <div class="fld hidden" id="loginEmpWrap" style="margin-top:8px"><label>اسم الموظف</label><select id="loginEmp" onchange="loginRoleChange()"></select></div>
 <div class="fld" style="margin-top:8px"><label id="pinLabel">الرقم السري</label><input id="loginPin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pinSlots" aria-hidden="true"></div></div>
 <div class="fld hidden" id="pin2Wrap" style="margin-top:8px"><label id="pin2Label">تأكيد الرقم السري الجديد</label><input id="loginPin2" class="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pin2Slots" aria-hidden="true"></div></div>
-<button class="btn" id="loginBtn" style="width:100%;margin-top:12px;font-size:20px" onclick="doLogin()">دخول</button>
+<button class="btn" id="loginBtn" style="width:100%;margin-top:5px;font-size:20px" onclick="doLogin()">دخول</button>
 <p class="small" id="loginHint"></p>
 </section>
 
@@ -79,7 +136,7 @@ canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;
 <input type="file" id="evFile" class="hidden" multiple>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json">
 <script>
-var APP_BUILD='v8';
+var APP_BUILD='v9';
 var CLOUD={url:'https://jyexrwgjhepcrgnmicak.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5ZXhyd2dqaGVwY3Jnbm1pY2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTIzMDYsImV4cCI6MjExMzcyODMwNn0.mybqZasZ0D-MR7Y5lcQBHfrBnw7ljT-23aTvvbowM-4',row:'shamly-eval'};
 var JOBS=['مدير','وكيل','وكيل مكلف','موجه طلابي','رائد نشاط','معلم','محضر مختبر','مساعد إداري'];
 var DEFAULT_EMP=[['ممدوح مفرح العنزي','وكيل مكلف'],['سليمان عوض العنزي','موجه طلابي'],['سلمان مبارك العنزي','معلم'],['متعب فريح العنزي','معلم'],['لافي محمد الحربي','معلم'],['ابراهيم سالم المتعاني','معلم'],['محمد ثفيل العنزي','معلم'],['عطا الله مطر المعاشي','معلم'],['تركي سالم الشمري','معلم'],['عبدالغني حسن الجهني','معلم'],['عبدالمهيمن نايف الشمري','معلم'],['فهد خليفة العنزي','معلم'],['ماجد عيد الشمري','معلم'],['محمد فرحان العنزي','معلم'],['عياش الاسمر العنزي','مدير']];
@@ -102,7 +159,7 @@ function hijri(date){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{da
 function dayName(date){return['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(date+'T12:00:00').getDay()]}
 function toast(t){$('toast').innerHTML='<div>'+esc(t)+'</div>';setTimeout(function(){$('toast').innerHTML=''},3500)}
 function confirmYN(title,body){return new Promise(function(res){$('modalBox').innerHTML='<h2>'+esc(title)+'</h2><div>'+body+'</div><div class="yn"><button class="btn" id="ynYes">نعم</button><button class="btn red" id="ynNo">لا</button></div>';$('modal').classList.remove('hidden');$('ynYes').onclick=function(){$('modal').classList.add('hidden');res(true)};$('ynNo').onclick=function(){$('modal').classList.add('hidden');res(false)}})}
-function showModal(html){$('modalBox').innerHTML=html+'<button class="btn gray" style="width:100%;margin-top:12px" onclick="document.getElementById(\'modal\').classList.add(\'hidden\')">إغلاق</button>';$('modal').classList.remove('hidden')}
+function showModal(html){$('modalBox').innerHTML=html+'<button class="btn gray" style="width:100%;margin-top:5px" onclick="document.getElementById(\'modal\').classList.add(\'hidden\')">إغلاق</button>';$('modal').classList.remove('hidden')}
 async function hashPin(pin){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shamly-eval:'+pin));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){var h=0;for(var i=0;i<pin.length;i++)h=(h*31+pin.charCodeAt(i))>>>0;return 'h'+h}}
 function defaultState(){return{v:8,employees:DEFAULT_EMP.map(function(e,i){return{id:'emp'+(i+1),name:e[0],job:e[1],drive:'',pinHash:'',upd:1,deleted:false}}),records:[],evidence:{},audit:[],settings:{thresholds:[90,80,60,40],managerPinHash:'',driveGeneral:'https://drive.google.com/drive/folders/1SGZsYK84aczU_EEVdhMIwfwhWKwTSCWo',managerSig:'',upd:1}}}
 function audit(action,detail){S.audit.push({id:uid('a'),ts:Date.now(),who:session?(session.role==='manager'?'المدير':empName(session.empId)):'النظام',action:action,detail:detail});if(S.audit.length>500)S.audit=S.audit.slice(-500)}
@@ -191,24 +248,25 @@ function renderEval(){var emp=empById(cur.empId);if(!emp){$('tab-eval').innerHTM
  if(isMgr)html+='<div class="fld"><label>بحث واختيار الموظف</label><input id="empSearch" placeholder="ابحث بالاسم" oninput="filterEmpOptions(this.value)"><select id="empSel" onchange="changeEmp(this.value)">'+activeEmps().map(function(e){return '<option value="'+e.id+'"'+(e.id===cur.empId?' selected':'')+'>'+esc(e.name)+' — '+esc(e.job)+'</option>'}).join('')+'</select></div>';
  else html+='<div class="fld"><label>الموظف</label><input value="'+esc(emp.name)+' — '+esc(emp.job)+'" disabled></div>';
  html+='<div class="fld"><label>التاريخ</label><input type="date" value="'+cur.date+'" onchange="changeDate(this.value)"><div class="small">'+dayName(cur.date)+' • '+hijri(cur.date)+'</div></div>';
- if(emp.drive)html+='<div class="fld"><label>مجلد شواهد الموظف</label><a class="btn light" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(emp.drive)+'">📂 مجلد شواهدي</a></div>';
- if(isMgr&&S.settings.driveGeneral)html+='<div class="fld"><label>مجلد الشواهد العام (للمدير فقط)</label><a class="btn light" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(S.settings.driveGeneral)+'">📂 الشواهد العامة</a></div>';
- html+='</div><div class="sum" style="margin-top:10px"><div>الشواهد<br><strong>'+evDone+'/'+crit.length+'</strong></div>';
- if(isMgr)html+='<div>الدرجة<br><strong>'+c.total.toFixed(2)+'/5</strong></div><div>النسبة<br><strong>'+(c.done?c.pct.toFixed(1)+'%':'—')+'</strong></div><div>الإنجاز<br><strong>'+c.done+'/'+c.all+'</strong></div><div>التقدير<br><strong>'+c.grade+'</strong></div>';
+ if(emp.drive)html+='<a class="btn light" style="text-decoration:none;align-self:end" target="_blank" rel="noopener" href="'+esc(emp.drive)+'">📂 مجلد شواهدي</a>';
+ if(isMgr&&S.settings.driveGeneral)html+='<a class="btn light" style="text-decoration:none;align-self:end" target="_blank" rel="noopener" href="'+esc(S.settings.driveGeneral)+'">📂 الشواهد العامة</a>';
+ html+='</div><div class="sum" style="margin-top:5px"><div>الشواهد <strong>'+evDone+'/'+crit.length+'</strong></div>';
+ if(isMgr)html+='<div>الدرجة <strong>'+c.total.toFixed(2)+'/5</strong></div><div>النسبة <strong>'+(c.done?c.pct.toFixed(1)+'%':'—')+'</strong></div><div>الإنجاز <strong>'+c.done+'/'+c.all+'</strong></div><div>التقدير <strong>'+c.grade+'</strong></div>';
  html+='</div>';
- if(isMgr)html+='<div class="row" style="margin-top:10px"><strong>رصد سريع:</strong>'+[5,4,3,2,1].map(function(v){return '<button class="btn light" onclick="quickFill('+v+')">الكل '+v+'</button>'}).join('')+'</div>';
+ if(isMgr)html+='<div class="row" style="margin-top:4px;align-items:center"><strong>رصد سريع:</strong>'+[5,4,3,2,1].map(function(v){return '<button class="btn light" onclick="quickFill('+v+')">الكل '+v+'</button>'}).join('')+'</div>';
  crit.forEach(function(x,i){var ev=getEv(emp.id,x.t,cur.date);
   html+='<div class="crit"><h3>'+(i+1)+'. '+esc(x.t)+' <span class="w">('+x.w+'%)</span></h3>';
-  if(isMgr)html+='<div class="scores">'+[5,4,3,2,1].map(function(v){var sel=+cur.scores[x.t]===v;return '<label class="'+(sel?'sel':'')+'"><input type="radio" name="sc'+i+'" value="'+v+'" '+(sel?'checked':'')+' onchange="setScore(\''+esc(x.t).replace(/'/g,"\\'")+'\','+v+')"><br>'+v+'<br>'+LEVELS[v]+'</label>'}).join('')+'</div>';
+  if(isMgr)html+='<div class="scores">'+[5,4,3,2,1].map(function(v){var sel=+cur.scores[x.t]===v;return '<label class="'+(sel?'sel':'')+'"><input type="radio" name="sc'+i+'" value="'+v+'" '+(sel?'checked':'')+' onchange="setScore(\''+esc(x.t).replace(/'/g,"\\'")+'\','+v+')" title="'+LEVELS[v]+'">'+v+'</label>'}).join('')+'</div>';
   var evs=evList(emp.id,x.t,cur.date);
-  html+='<div class="ev"><span class="st '+(evs.length>=3?'ok':'')+'">'+evStatusText(evs.length)+'</span>';
-  html+='<button class="btn" onclick="startEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">⬆️ رفع شواهد هذا البند</button>';
-  html+='<button class="btn gray" onclick="linkEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">🔗 رابط شاهد</button></div>';
-  evs.forEach(function(ev,ei){html+='<div class="ev"><span>'+(ei+1)+'. '+esc(ev.name||ev.link||'شاهد')+'</span><button class="btn blue" onclick="viewEvidence(\''+ev.id+'\')">👁️ عرض</button><button class="btn red" onclick="deleteEvidenceById(\''+ev.id+'\')">حذف</button></div>'});});
- if(isMgr){html+='<div class="row" style="margin-top:12px"><div class="fld"><label>المستوى (اختيار يدوي يثبت في التقرير)</label><select id="levelSel" onchange="cur.level=this.value"><option value="">تلقائي من الدرجة</option>'+[5,4,3,2,1].map(function(v){return '<option value="'+v+'"'+(+cur.level===v?' selected':'')+'>'+v+' — '+LEVELS[v]+'</option>'}).join('')+'</select></div>'+
+  html+='<div class="ev"><span class="st '+(evs.length>=3?'ok':'')+'" title="'+evStatusText(evs.length)+'">'+(evs.length>=3?'✓ مكتمل '+evs.length:evs.length+'/3 ناقص')+'</span>';
+  html+='<button class="btn" title="رفع شواهد هذا البند" onclick="startEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">⬆️</button>';
+  html+='<button class="btn gray" title="رابط شاهد" onclick="linkEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">🔗</button>';
+  if(evs.length)html+='<button class="btn blue" onclick="showEvidenceList(\''+esc(x.t).replace(/'/g,"\\'")+'\')">👁️ '+evs.length+'</button>';
+  html+='</div></div>';});
+ if(isMgr){html+='<div class="row" style="margin-top:5px"><div class="fld"><label>المستوى (اختيار يدوي يثبت في التقرير)</label><select id="levelSel" onchange="cur.level=this.value"><option value="">تلقائي من الدرجة</option>'+[5,4,3,2,1].map(function(v){return '<option value="'+v+'"'+(+cur.level===v?' selected':'')+'>'+v+' — '+LEVELS[v]+'</option>'}).join('')+'</select></div>'+
  '<div class="fld"><label>اعتماد المدير</label><select id="decSel" onchange="cur.decision=this.value"><option '+(cur.decision==='تم'?'selected':'')+'>تم</option><option '+(cur.decision!=='تم'?'selected':'')+'>لم يتم</option></select></div></div>'+
  '<div style="margin-top:10px"><label style="font-weight:700">توقيع المدير لهذا السجل فقط</label><canvas id="sig" width="700" height="160"></canvas><div class="row"><button class="btn gray" onclick="clearSig()">مسح التوقيع</button>'+(S.settings.managerSig?'<button class="btn light" onclick="useManagerSig()">استخدام توقيعي المحفوظ</button>':'')+'</div></div>'+
- '<div class="row" style="margin-top:12px"><button class="btn" onclick="saveRecord()">💎 حفظ السجل</button><button class="btn blue" onclick="showReport()">👁️ التقرير المرجعي</button><button class="btn blue" onclick="downloadPDF()">⬇️ PDF مباشر</button><button class="btn blue" onclick="downloadExcel()">⬇️ Excel مباشر</button><button class="btn gray" onclick="printReport()">🖨️ طباعة</button><button class="btn red" onclick="clearForm()">تفريغ</button></div>'}
+ '<div class="row" style="margin-top:5px"><button class="btn" onclick="saveRecord()">💎 حفظ السجل</button><button class="btn blue" onclick="showReport()">👁️ التقرير المرجعي</button><button class="btn blue" onclick="downloadPDF()">⬇️ PDF مباشر</button><button class="btn blue" onclick="downloadExcel()">⬇️ Excel مباشر</button><button class="btn gray" onclick="printReport()">🖨️ طباعة</button><button class="btn red" onclick="clearForm()">تفريغ</button></div>'}
  $('tab-eval').innerHTML=html;if(isMgr)initSig()}
 function filterEmpOptions(q){var sel=$('empSel');Array.from(sel.options).forEach(function(o){o.hidden=q&&o.text.indexOf(q)<0})}
 function changeEmp(id){cur.empId=id;loadCurrent();renderEval()}
@@ -217,6 +275,9 @@ function setScore(t,v){cur.scores[t]=v;renderEval()}
 async function quickFill(v){var emp=empById(cur.empId);if(!await confirmYN('رصد سريع','سيُضبط كل بنود '+esc(emp.name)+' على '+v+' — '+LEVELS[v]+'. هل تؤكد؟'))return;
  critFor(emp).forEach(function(c){cur.scores[c.t]=v});renderEval()}
 async function clearForm(){if(!await confirmYN('تفريغ','تفريغ الدرجات والتوقيع من الشاشة دون حذف السجل المحفوظ؟'))return;cur.scores={};cur.level='';cur.sig='';cur.decision='لم يتم';renderEval()}
+function showEvidenceList(critTitle){var evs=evList(cur.empId,critTitle,cur.date);
+ showModal('<h2>شواهد بند: '+esc(critTitle)+'</h2><p>'+evStatusText(evs.length)+' — أقل عدد لاكتمال البند 3 شواهد</p>'+
+ evs.map(function(ev,ei){return '<div class="rec">'+(ei+1)+'. '+esc(ev.name||ev.link||'شاهد')+'<div class="row" style="margin-top:4px"><button class="btn blue" onclick="viewEvidence(\''+ev.id+'\')">👁️ عرض</button><button class="btn red" onclick="deleteEvidenceById(\''+ev.id+'\')">حذف</button></div></div>'}).join(''))}
 function startEvidence(critTitle){pendingEv={empId:cur.empId,crit:critTitle,date:cur.date};$('evFile').value='';$('evFile').click()}
 async function linkEvidence(critTitle){var link=prompt('الصق رابط شاهد بند «'+critTitle+'»');if(!link)return;
  if(!/^https?:\/\//i.test(link)){toast('الرابط غير صحيح');return}
