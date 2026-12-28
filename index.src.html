@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استمارة تقييم الأداء الوظيفي | متوسطة اسبطر 1448هـ</title>
+<meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="تقييم الأداء">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="__ICON192__"><link rel="apple-touch-icon" href="__ICON180__">
+<style>
+@font-face{font-family:'NaskhOfficial';src:url(data:font/woff2;base64,__FONT__) format('woff2');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'NaskhOfficial','Traditional Arabic',serif;background:#e2e8f0;color:#0f172a;font-size:17px;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:8px}
+header{background:linear-gradient(135deg,#0f766e,#1e40af);color:#fff;border-radius:14px;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;line-height:1.3}header .sub{font-size:16px;opacity:.95}
+.badge{display:inline-block;margin:2px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 12px;font-weight:700}
+.card{background:#fff;border-radius:14px;padding:14px;margin-top:10px;box-shadow:0 2px 10px rgba(15,23,42,.10)}
+.hidden{display:none!important}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.fld{flex:1 1 180px;min-width:0}.fld label{display:block;font-weight:700;margin-bottom:3px}
+input,select,textarea{width:100%;min-width:0;text-overflow:ellipsis;padding:10px;border:2px solid #cbd5e1;border-radius:10px;background:#fff;min-height:48px}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;background:#0f766e;color:#fff;min-height:48px}
+.btn.blue{background:#1e40af}.btn.gray{background:#475569}.btn.red{background:#b91c1c}.btn.light{background:#e0f2f1;color:#0f5132;border:2px solid #0f766e}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.tabs button{flex:1 1 120px;border:2px solid #0f766e;background:#fff;color:#0f766e;border-radius:10px;padding:10px;font-weight:700;min-height:50px}
+.tabs button.on{background:#0f766e;color:#fff}
+.crit{border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px;background:#f8fafc}
+.crit h3{margin:0;font-size:19px}.crit .w{color:#475569;font-weight:700}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.scores label{border:2px solid #cbd5e1;border-radius:10px;text-align:center;padding:8px 2px;background:#fff;font-weight:700;cursor:pointer;min-height:56px}
+.scores input{width:22px;height:22px;min-height:0;vertical-align:middle;accent-color:#0f766e}
+.scores label.sel{border-color:#0f766e;background:#ccfbf1}
+.ev{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ev .st{font-weight:700;padding:6px 10px;border-radius:999px;background:#fee2e2;color:#991b1b}
+.ev .st.ok{background:#dcfce7;color:#166534}
+.sum{display:flex;gap:8px;flex-wrap:wrap}.sum div{flex:1 1 130px;background:#f0fdfa;border:2px solid #99f6e4;border-radius:10px;padding:8px;text-align:center}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:7px;text-align:right;vertical-align:top}th{background:#0f766e;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal .box{background:#fff;border-radius:16px;max-width:680px;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:18px}
+.modal h2{margin-top:0}.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.yn button{font-size:22px;padding:14px}
+#toast{position:fixed;top:10px;right:10px;left:10px;z-index:80;text-align:center;pointer-events:none}
+#toast div{display:inline-block;background:#0f172a;color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+#updateBar{background:#b91c1c;color:#fff;border-radius:12px;padding:10px;margin-top:8px;text-align:center;font-weight:700}
+.login{max-width:520px;margin:24px auto}.pin{font-size:30px;text-align:center;letter-spacing:8px}.pinslots{display:flex;gap:6px;justify-content:center;direction:ltr;margin-top:6px}.pinslots span{width:34px;height:42px;border:2px solid #94a3b8;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#f8fafc;color:#0f766e}.pinslots span.on{border-color:#0f766e;background:#f0fdfa}
+canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none}
+.small{font-size:15px;color:#475569}.credit{text-align:center;color:#475569;font-size:14px;padding:10px}
+.rec{border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px}
+@media(max-width:560px){body{font-size:16px}header h1{font-size:22px}.scores{grid-template-columns:repeat(5,1fr);gap:4px}.scores label{font-size:14px;padding:6px 1px}.fld{flex-basis:150px}}
+@media print{body{background:#fff}.wrap>*{display:none!important}#printArea{display:block!important}.modal{display:none!important}}
+#printArea{display:none}
+</style></head><body>
+<div id="toast"></div><div class="wrap">
+<header><div><h1>استمارة تقييم الأداء الوظيفي</h1><div class="sub">وزارة التعليم • تعليم حائل • قطاع الشملي • متوسطة اسبطر</div></div>
+<div><span class="badge">1448هـ</span> <span class="badge" id="whoBadge">غير مسجل</span></div></header>
+<div id="updateBar" class="hidden">🔔 يوجد تحديث جديد للتطبيق <button class="btn light" onclick="applyUpdate()">🔄 تحديث الآن</button></div>
+
+<section id="loginView" class="card login">
+<h2 style="margin-top:0">الدخول</h2>
+<div class="fld"><label>نوع الدخول</label><select id="loginRole" onchange="loginRoleChange()"><option value="manager">المدير — صلاحيات كاملة</option><option value="employee">موظف — إدخال شواهدي فقط</option></select></div>
+<div class="fld hidden" id="loginEmpWrap" style="margin-top:8px"><label>اسم الموظف</label><select id="loginEmp" onchange="loginRoleChange()"></select></div>
+<div class="fld" style="margin-top:8px"><label id="pinLabel">الرقم السري</label><input id="loginPin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pinSlots" aria-hidden="true"></div></div>
+<div class="fld hidden" id="pin2Wrap" style="margin-top:8px"><label id="pin2Label">تأكيد الرقم السري الجديد</label><input id="loginPin2" class="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pin2Slots" aria-hidden="true"></div></div>
+<button class="btn" id="loginBtn" style="width:100%;margin-top:12px;font-size:20px" onclick="doLogin()">دخول</button>
+<p class="small" id="loginHint"></p>
+</section>
+
+<div id="appView" class="hidden">
+<nav class="tabs" id="tabs"></nav>
+<section id="tab-eval" class="card"></section>
+<section id="tab-employees" class="card hidden"></section>
+<section id="tab-records" class="card hidden"></section>
+<section id="tab-trash" class="card hidden"></section>
+<section id="tab-audit" class="card hidden"></section>
+<section id="tab-settings" class="card hidden"></section>
+</div>
+<div class="credit">إعداد وتصميم عياش الأسمر العياش</div>
+</div>
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+<div id="printArea"></div>
+<input type="file" id="evFile" class="hidden" multiple>
+<input type="file" id="importFile" class="hidden" accept=".json,application/json">
+<script>
+var APP_BUILD='v8';
+var CLOUD={url:'https://jyexrwgjhepcrgnmicak.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5ZXhyd2dqaGVwY3Jnbm1pY2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTIzMDYsImV4cCI6MjExMzcyODMwNn0.mybqZasZ0D-MR7Y5lcQBHfrBnw7ljT-23aTvvbowM-4',row:'shamly-eval'};
+var JOBS=['مدير','وكيل','وكيل مكلف','موجه طلابي','رائد نشاط','معلم','محضر مختبر','مساعد إداري'];
+var DEFAULT_EMP=[['ممدوح مفرح العنزي','وكيل مكلف'],['سليمان عوض العنزي','موجه طلابي'],['سلمان مبارك العنزي','معلم'],['متعب فريح العنزي','معلم'],['لافي محمد الحربي','معلم'],['ابراهيم سالم المتعاني','معلم'],['محمد ثفيل العنزي','معلم'],['عطا الله مطر المعاشي','معلم'],['تركي سالم الشمري','معلم'],['عبدالغني حسن الجهني','معلم'],['عبدالمهيمن نايف الشمري','معلم'],['فهد خليفة العنزي','معلم'],['ماجد عيد الشمري','معلم'],['محمد فرحان العنزي','معلم'],['عياش الاسمر العنزي','مدير']];
+function C(t,w){return{t:t,w:w}}
+var CRITERIA={
+'معلم':[C('أداء الواجبات الوظيفية',10),C('التفاعل مع المجتمع المهني',10),C('التفاعل مع أولياء الأمور',10),C('التنوع في استراتيجيات التدريس',10),C('تحسين نتائج المتعلمين',10),C('إعداد وتنفيذ خطة التعلم',10),C('توظيف تقنيات ووسائل التعلم',10),C('تهيئة بيئة تعليمية',5),C('الإدارة الصفية',5),C('تحليل نتائج المتعلمين وتشخيصهم',10),C('تنوع أساليب التقويم',10)],
+'مدير':[C('القيادة والتخطيط المدرسي',15),C('متابعة الأداء والتحسين',15),C('إدارة الموارد والمرافق',10),C('البيئة المدرسية والسلامة',10),C('التواصل مع المجتمع وأولياء الأمور',10),C('التطوير المهني للعاملين',10),C('الانضباط والحوكمة',10),C('تحليل النتائج واتخاذ القرار',10),C('المبادرات والابتكار',10)],
+'وكيل':[C('تنظيم الجداول والمناوبات',15),C('متابعة الحضور والانضباط',15),C('الإشراف على الاختبارات',10),C('متابعة تنفيذ الخطط',10),C('التواصل مع المعلمين والطلاب',10),C('إدارة الملفات والسجلات',10),C('البيئة والسلامة',10),C('حل المشكلات اليومية',10),C('التقارير والمتابعة',10)],
+'موجه طلابي':[C('الإرشاد الفردي والجماعي',15),C('دراسة الحالات ومتابعتها',15),C('برامج التوجيه الوقائية والنمائية',10),C('التواصل مع أولياء الأمور',10),C('اكتشاف الموهوبين والمتعثرين',10),C('السجلات والملفات الإرشادية',10),C('التعاون مع المعلمين والإدارة',10),C('الأنشطة والفعاليات التوجيهية',10),C('التقارير وتحليل الحالات',10)],
+'رائد نشاط':[C('التخطيط للأنشطة',15),C('تنفيذ البرامج والفعاليات',15),C('إشراك الطلاب واكتشاف المواهب',10),C('التوثيق والشواهد',10),C('التعاون مع المعلمين والمجتمع',10),C('إدارة الموارد والسلامة',10),C('التقارير والتقويم',10),C('المبادرات',10),C('الانضباط والالتزام',10)],
+'محضر مختبر':[C('تجهيز المختبر والتجارب',20),C('السلامة في المختبر',20),C('صيانة الأجهزة والمواد',15),C('الجرد والسجلات',10),C('دعم المعلمين أثناء الحصص',15),C('تنظيم المواد الكيميائية',10),C('التقارير والطلبات',10)],
+'مساعد إداري':[C('إنجاز المعاملات بدقة',20),C('تنظيم الملفات والسجلات',15),C('المراسلات والاتصال',15),C('خدمة المراجعين',15),C('استخدام الأنظمة التقنية',10),C('السرية والانضباط',15),C('التقارير والمتابعة',10)]};
+CRITERIA['وكيل مكلف']=CRITERIA['وكيل'];
+var LEVELS={5:'مثالي',4:'تخطى التوقعات',3:'وافق التوقعات',2:'بحاجة إلى تطوير',1:'غير مرضي'};
+var S=null,session=null,evFiles={},pendingEv=null,cur={empId:'',date:'',scores:{},level:'',decision:'لم يتم',sig:''};
+function $(i){return document.getElementById(i)}function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(p){return p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function hijri(date){try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).format(new Date(date+'T12:00:00'))}catch(e){return ''}}
+function dayName(date){return['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][new Date(date+'T12:00:00').getDay()]}
+function toast(t){$('toast').innerHTML='<div>'+esc(t)+'</div>';setTimeout(function(){$('toast').innerHTML=''},3500)}
+function confirmYN(title,body){return new Promise(function(res){$('modalBox').innerHTML='<h2>'+esc(title)+'</h2><div>'+body+'</div><div class="yn"><button class="btn" id="ynYes">نعم</button><button class="btn red" id="ynNo">لا</button></div>';$('modal').classList.remove('hidden');$('ynYes').onclick=function(){$('modal').classList.add('hidden');res(true)};$('ynNo').onclick=function(){$('modal').classList.add('hidden');res(false)}})}
+function showModal(html){$('modalBox').innerHTML=html+'<button class="btn gray" style="width:100%;margin-top:12px" onclick="document.getElementById(\'modal\').classList.add(\'hidden\')">إغلاق</button>';$('modal').classList.remove('hidden')}
+async function hashPin(pin){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shamly-eval:'+pin));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){var h=0;for(var i=0;i<pin.length;i++)h=(h*31+pin.charCodeAt(i))>>>0;return 'h'+h}}
+function defaultState(){return{v:8,employees:DEFAULT_EMP.map(function(e,i){return{id:'emp'+(i+1),name:e[0],job:e[1],drive:'',pinHash:'',upd:1,deleted:false}}),records:[],evidence:{},audit:[],settings:{thresholds:[90,80,60,40],managerPinHash:'',driveGeneral:'https://drive.google.com/drive/folders/1SGZsYK84aczU_EEVdhMIwfwhWKwTSCWo',managerSig:'',upd:1}}}
+function audit(action,detail){S.audit.push({id:uid('a'),ts:Date.now(),who:session?(session.role==='manager'?'المدير':empName(session.empId)):'النظام',action:action,detail:detail});if(S.audit.length>500)S.audit=S.audit.slice(-500)}
+function empById(id){return S.employees.filter(function(e){return e.id===id})[0]}function empName(id){var e=empById(id);return e?e.name:'—'}
+function activeEmps(){return S.employees.filter(function(e){return!e.deleted})}
+function saveLocal(){try{localStorage.setItem('shamly_eval_v7',JSON.stringify(S));localStorage.setItem('shamly_eval_evfiles',JSON.stringify(evFiles))}catch(e){toast('ذاكرة الجهاز ممتلئة، صدّر نسخة احتياطية')}}
+function cloudHeaders(){return{apikey:CLOUD.key,Authorization:'Bearer '+CLOUD.key,'Content-Type':'application/json'}}
+var pushTimer=null;
+function cloudPush(){saveLocal();clearTimeout(pushTimer);pushTimer=setTimeout(function(){
+ fetch(CLOUD.url+'/rest/v1/campaign_state?on_conflict=id',{method:'POST',headers:Object.assign(cloudHeaders(),{Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({id:CLOUD.row,data:S})}).then(function(r){if(!r.ok)throw 0}).catch(function(){toast('حُفظ في الجهاز، وستتم المزامنة عند عودة الاتصال')});
+ Object.keys(evFiles).forEach(function(id){var f=evFiles[id];if(f&&f.dirty){fetch(CLOUD.url+'/rest/v1/campaign_state?on_conflict=id',{method:'POST',headers:Object.assign(cloudHeaders(),{Prefer:'resolution=merge-duplicates'}),body:JSON.stringify({id:'shamly-eval-ev-'+id,data:{img:f.data,mime:f.mime,name:f.name}})}).then(function(r){if(r.ok){f.dirty=false;saveLocal()}}).catch(function(){})}});
+},600)}
+function mergeState(remote){if(!remote||!remote.employees)return;
+ function mergeList(key){var map={};(S[key]||[]).concat(remote[key]||[]).forEach(function(x){if(!map[x.id]||(x.upd||0)>=(map[x.id].upd||0))map[x.id]=x});S[key]=Object.keys(map).map(function(k){return map[k]})}
+ mergeList('employees');mergeList('records');
+ Object.keys(remote.evidence||{}).forEach(function(k){if(!S.evidence[k]||(remote.evidence[k].upd||0)>=(S.evidence[k].upd||0))S.evidence[k]=remote.evidence[k]});
+ var am={};(S.audit||[]).concat(remote.audit||[]).forEach(function(a){am[a.id]=a});S.audit=Object.keys(am).map(function(k){return am[k]}).sort(function(a,b){return a.ts-b.ts}).slice(-500);
+ if(remote.settings&&(remote.settings.upd||0)>(S.settings.upd||0))S.settings=remote.settings;
+}
+async function cloudPull(){try{var r=await fetch(CLOUD.url+'/rest/v1/campaign_state?id=eq.'+CLOUD.row+'&select=data',{headers:cloudHeaders(),cache:'no-store'});var j=await r.json();if(j&&j[0])mergeState(j[0].data);saveLocal()}catch(e){}}
+function migrateLegacy(){try{
+ var recs=JSON.parse(localStorage.getItem('asbatar_eval_form_v7_records')||'[]');
+ recs.forEach(function(r){var emp=S.employees.filter(function(e){return e.name===r.staff})[0];if(!emp||!r.date)return;
+  var id='legacy-'+emp.id+'-'+r.date;if(S.records.some(function(x){return x.id===id}))return;
+  var crit=CRITERIA[emp.job]||CRITERIA['معلم'],scores={};Object.keys(r.scores||{}).forEach(function(i){if(crit[i])scores[crit[i].t]=+r.scores[i]});
+  S.records.push({id:id,empId:emp.id,name:emp.name,job:r.job||emp.job,date:r.date,scores:scores,level:r.finalGrade||'',decision:r.decision||'لم يتم',sig:'',ref:makeRef(emp,r.date),upd:r.savedAt||Date.now(),deleted:false,migrated:true})});
+ var sig=localStorage.getItem('asbatar_eval_form_v7_sig');if(sig&&!S.settings.managerSig)S.settings.managerSig=sig;
+}catch(e){}}
+function makeRef(emp,date){return 'ASB-'+date.replace(/-/g,'')+'-'+emp.id.replace('emp','').padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+async function init(){try{S=JSON.parse(localStorage.getItem('shamly_eval_v7')||'null')}catch(e){}
+ if(!S||!S.employees)S=defaultState();
+ try{evFiles=JSON.parse(localStorage.getItem('shamly_eval_evfiles')||'{}')}catch(e){evFiles={}}
+ migrateLegacy();await cloudPull();migrateLegacy();saveLocal();renderLogin();checkUpdate();setInterval(checkUpdate,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkUpdate()});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+function renderLogin(){$('loginEmp').innerHTML=activeEmps().map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.job)+'</option>'}).join('');loginRoleChange()}
+function pinSlots(){[['loginPin','pinSlots'],['loginPin2','pin2Slots']].forEach(function(p){var v=$(p[0]).value.replace(/\D/g,'');$(p[0]).value=v;var n=Math.max(4,Math.min(8,v.length||4));var h='';for(var i=0;i<n;i++)h+='<span class="'+(i<v.length?'on':'')+'">'+(i<v.length?'●':'')+'</span>';$(p[1]).innerHTML=h})}
+function loginRoleChange(){var role=$('loginRole').value;$('loginEmpWrap').classList.toggle('hidden',role!=='employee');
+ var emp=role==='employee'?empById($('loginEmp').value):null;
+ var needSetup=(role==='manager'&&!S.settings.managerPinHash)||(role==='employee'&&emp&&!emp.pinHash);
+ $('pin2Wrap').classList.toggle('hidden',!needSetup);
+ $('pinLabel').textContent=needSetup?(role==='manager'?'أنشئ الرقم السري للمدير (4 أرقام على الأقل)':'أنشئ رقمك السري بنفسك (4 أرقام على الأقل)'):'الرقم السري';
+ $('pin2Label').textContent='تأكيد الرقم السري الجديد';
+ $('loginBtn').textContent=needSetup?'إنشاء الرقم السري والدخول':'دخول';
+ $('loginHint').textContent=role==='employee'?(needSetup?'أنت تختار اسمك وتنشئ رقمك السري بنفسك عند أول دخول، ثم تدخل به لملفك وشواهدك فقط. احفظ رقمك، وإن نسيته فاطلب من المدير إعادة تعيينه.':'ادخل برقمك السري الذي أنشأته بنفسك لفتح ملفك وإدخال شواهدك فقط. إن نسيته فاطلب من المدير إعادة تعيينه.'):'المدير له الصلاحيات كاملة.';
+ pinSlots()}
+async function doLogin(){var pin=$('loginPin').value.trim();if(pin.length<4){toast('الرقم السري 4 أرقام على الأقل');return}
+ var role=$('loginRole').value,h=await hashPin(pin);
+ if(role==='manager'){if(!S.settings.managerPinHash){if(pin!==$('loginPin2').value.trim()){toast('تأكيد الرقم السري غير مطابق');return}
+   S.settings.managerPinHash=h;S.settings.upd=Date.now();audit('إنشاء رقم المدير','أول دخول');cloudPush()}
+  else if(h!==S.settings.managerPinHash){toast('الرقم السري غير صحيح');return}
+  session={role:'manager'}}
+ else{var emp=empById($('loginEmp').value);if(!emp){toast('اختر اسمك');return}
+  if(!emp.pinHash){if(pin!==$('loginPin2').value.trim()){toast('تأكيد الرقم السري غير مطابق');return}
+   emp.pinHash=h;emp.upd=Date.now();audit('إنشاء موظف رقمه السري بنفسه',emp.name);cloudPush();toast('تم إنشاء رقمك السري ✓ احفظه لدخولك القادم')}
+  if(h!==emp.pinHash){toast('الرقم السري غير صحيح');return}
+  session={role:'employee',empId:emp.id}}
+ sessionStorage.setItem('shamly_session',JSON.stringify(session));enterApp()}
+function logout(){session=null;sessionStorage.removeItem('shamly_session');$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');$('whoBadge').textContent='غير مسجل';renderLogin()}
+function enterApp(){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');
+ $('whoBadge').textContent=session.role==='manager'?'المدير':'الموظف: '+empName(session.empId);
+ var tabs=session.role==='manager'?[['eval','التقييم'],['employees','الموظفون والرموز'],['records','السجلات'],['trash','المحذوفات'],['audit','التدقيق'],['settings','الإعدادات']]:[['eval','شواهدي']];
+ $('tabs').innerHTML=tabs.map(function(t){return '<button data-tab="'+t[0]+'" onclick="showTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'<button onclick="logout()">خروج</button>';
+ cur.date=today();cur.empId=session.role==='employee'?session.empId:(activeEmps()[0]||{}).id||'';loadCurrent();showTab('eval')}
+function showTab(t){['eval','employees','records','trash','audit','settings'].forEach(function(x){$('tab-'+x).classList.toggle('hidden',x!==t)});
+ document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===t)});
+ if(t==='eval')renderEval();if(t==='employees')renderEmployees();if(t==='records')renderRecords();if(t==='trash')renderTrash();if(t==='audit')renderAudit();if(t==='settings')renderSettings()}
+
+function critFor(emp){return CRITERIA[emp.job]||CRITERIA['معلم']}
+function evKey(empId,critTitle,date){return empId+'|'+date+'|'+critTitle}
+function evList(empId,critTitle,date){return Object.keys(S.evidence).map(function(k){return S.evidence[k]}).filter(function(e){return e&&!e.deleted&&e.empId===empId&&e.crit===critTitle&&e.date===date}).sort(function(a,b){return (a.upd||0)-(b.upd||0)})}
+function getEv(empId,critTitle,date){return evList(empId,critTitle,date)[0]||null}
+function evComplete(empId,critTitle,date){return evList(empId,critTitle,date).length>=3}
+function evStatusText(n){return n>=3?'✓ مكتمل — '+n+' شواهد':(n===0?'لا شواهد — يحتاج 3':n===1?'شاهد واحد من 3 — ناقص':n===2?'شاهدان من 3 — ناقص':n+' من 3 — ناقص')}
+function loadCurrent(){cur.scores={};cur.level='';cur.decision='لم يتم';cur.sig='';
+ var rec=S.records.filter(function(r){return !r.deleted&&r.empId===cur.empId&&r.date===cur.date})[0];
+ if(rec){cur.scores=Object.assign({},rec.scores);cur.level=rec.level||'';cur.decision=rec.decision||'لم يتم';cur.sig=rec.sig||''}}
+function calc(emp){var crit=critFor(emp),total=0,done=0;crit.forEach(function(c){var v=+cur.scores[c.t]||0;if(v){done++;total+=v*c.w/100}});
+ var pct=Math.round(total/5*1000)/10,th=S.settings.thresholds,grade='غير مكتمل',lvl='';
+ if(done===crit.length){if(pct>=th[0]){grade='مثالي';lvl=5}else if(pct>=th[1]){grade='تخطى التوقعات';lvl=4}else if(pct>=th[2]){grade='وافق التوقعات';lvl=3}else if(pct>=th[3]){grade='بحاجة إلى تطوير';lvl=2}else{grade='غير مرضي';lvl=1}}
+ return{total:total,pct:pct,done:done,all:crit.length,grade:grade,lvl:lvl}}
+function renderEval(){var emp=empById(cur.empId);if(!emp){$('tab-eval').innerHTML='لا موظفين بعد';return}
+ var crit=critFor(emp),isMgr=session.role==='manager',c=calc(emp);
+ var evDone=crit.filter(function(x){return evComplete(emp.id,x.t,cur.date)}).length;
+ var html='<h2 style="margin-top:0">'+(isMgr?'تقييم موظف':'شواهدي — ارفع شاهدك من عند كل بند')+'</h2><div class="row">';
+ if(isMgr)html+='<div class="fld"><label>بحث واختيار الموظف</label><input id="empSearch" placeholder="ابحث بالاسم" oninput="filterEmpOptions(this.value)"><select id="empSel" onchange="changeEmp(this.value)">'+activeEmps().map(function(e){return '<option value="'+e.id+'"'+(e.id===cur.empId?' selected':'')+'>'+esc(e.name)+' — '+esc(e.job)+'</option>'}).join('')+'</select></div>';
+ else html+='<div class="fld"><label>الموظف</label><input value="'+esc(emp.name)+' — '+esc(emp.job)+'" disabled></div>';
+ html+='<div class="fld"><label>التاريخ</label><input type="date" value="'+cur.date+'" onchange="changeDate(this.value)"><div class="small">'+dayName(cur.date)+' • '+hijri(cur.date)+'</div></div>';
+ if(emp.drive)html+='<div class="fld"><label>مجلد شواهد الموظف</label><a class="btn light" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(emp.drive)+'">📂 مجلد شواهدي</a></div>';
+ if(isMgr&&S.settings.driveGeneral)html+='<div class="fld"><label>مجلد الشواهد العام (للمدير فقط)</label><a class="btn light" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="'+esc(S.settings.driveGeneral)+'">📂 الشواهد العامة</a></div>';
+ html+='</div><div class="sum" style="margin-top:10px"><div>الشواهد<br><strong>'+evDone+'/'+crit.length+'</strong></div>';
+ if(isMgr)html+='<div>الدرجة<br><strong>'+c.total.toFixed(2)+'/5</strong></div><div>النسبة<br><strong>'+(c.done?c.pct.toFixed(1)+'%':'—')+'</strong></div><div>الإنجاز<br><strong>'+c.done+'/'+c.all+'</strong></div><div>التقدير<br><strong>'+c.grade+'</strong></div>';
+ html+='</div>';
+ if(isMgr)html+='<div class="row" style="margin-top:10px"><strong>رصد سريع:</strong>'+[5,4,3,2,1].map(function(v){return '<button class="btn light" onclick="quickFill('+v+')">الكل '+v+'</button>'}).join('')+'</div>';
+ crit.forEach(function(x,i){var ev=getEv(emp.id,x.t,cur.date);
+  html+='<div class="crit"><h3>'+(i+1)+'. '+esc(x.t)+' <span class="w">('+x.w+'%)</span></h3>';
+  if(isMgr)html+='<div class="scores">'+[5,4,3,2,1].map(function(v){var sel=+cur.scores[x.t]===v;return '<label class="'+(sel?'sel':'')+'"><input type="radio" name="sc'+i+'" value="'+v+'" '+(sel?'checked':'')+' onchange="setScore(\''+esc(x.t).replace(/'/g,"\\'")+'\','+v+')"><br>'+v+'<br>'+LEVELS[v]+'</label>'}).join('')+'</div>';
+  var evs=evList(emp.id,x.t,cur.date);
+  html+='<div class="ev"><span class="st '+(evs.length>=3?'ok':'')+'">'+evStatusText(evs.length)+'</span>';
+  html+='<button class="btn" onclick="startEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">⬆️ رفع شواهد هذا البند</button>';
+  html+='<button class="btn gray" onclick="linkEvidence(\''+esc(x.t).replace(/'/g,"\\'")+'\')">🔗 رابط شاهد</button></div>';
+  evs.forEach(function(ev,ei){html+='<div class="ev"><span>'+(ei+1)+'. '+esc(ev.name||ev.link||'شاهد')+'</span><button class="btn blue" onclick="viewEvidence(\''+ev.id+'\')">👁️ عرض</button><button class="btn red" onclick="deleteEvidenceById(\''+ev.id+'\')">حذف</button></div>'});});
+ if(isMgr){html+='<div class="row" style="margin-top:12px"><div class="fld"><label>المستوى (اختيار يدوي يثبت في التقرير)</label><select id="levelSel" onchange="cur.level=this.value"><option value="">تلقائي من الدرجة</option>'+[5,4,3,2,1].map(function(v){return '<option value="'+v+'"'+(+cur.level===v?' selected':'')+'>'+v+' — '+LEVELS[v]+'</option>'}).join('')+'</select></div>'+
+ '<div class="fld"><label>اعتماد المدير</label><select id="decSel" onchange="cur.decision=this.value"><option '+(cur.decision==='تم'?'selected':'')+'>تم</option><option '+(cur.decision!=='تم'?'selected':'')+'>لم يتم</option></select></div></div>'+
+ '<div style="margin-top:10px"><label style="font-weight:700">توقيع المدير لهذا السجل فقط</label><canvas id="sig" width="700" height="160"></canvas><div class="row"><button class="btn gray" onclick="clearSig()">مسح التوقيع</button>'+(S.settings.managerSig?'<button class="btn light" onclick="useManagerSig()">استخدام توقيعي المحفوظ</button>':'')+'</div></div>'+
+ '<div class="row" style="margin-top:12px"><button class="btn" onclick="saveRecord()">💎 حفظ السجل</button><button class="btn blue" onclick="showReport()">👁️ التقرير المرجعي</button><button class="btn blue" onclick="downloadPDF()">⬇️ PDF مباشر</button><button class="btn blue" onclick="downloadExcel()">⬇️ Excel مباشر</button><button class="btn gray" onclick="printReport()">🖨️ طباعة</button><button class="btn red" onclick="clearForm()">تفريغ</button></div>'}
+ $('tab-eval').innerHTML=html;if(isMgr)initSig()}
+function filterEmpOptions(q){var sel=$('empSel');Array.from(sel.options).forEach(function(o){o.hidden=q&&o.text.indexOf(q)<0})}
+function changeEmp(id){cur.empId=id;loadCurrent();renderEval()}
+function changeDate(d){if(!d)return;cur.date=d;loadCurrent();renderEval()}
+function setScore(t,v){cur.scores[t]=v;renderEval()}
+async function quickFill(v){var emp=empById(cur.empId);if(!await confirmYN('رصد سريع','سيُضبط كل بنود '+esc(emp.name)+' على '+v+' — '+LEVELS[v]+'. هل تؤكد؟'))return;
+ critFor(emp).forEach(function(c){cur.scores[c.t]=v});renderEval()}
+async function clearForm(){if(!await confirmYN('تفريغ','تفريغ الدرجات والتوقيع من الشاشة دون حذف السجل المحفوظ؟'))return;cur.scores={};cur.level='';cur.sig='';cur.decision='لم يتم';renderEval()}
+function startEvidence(critTitle){pendingEv={empId:cur.empId,crit:critTitle,date:cur.date};$('evFile').value='';$('evFile').click()}
+async function linkEvidence(critTitle){var link=prompt('الصق رابط شاهد بند «'+critTitle+'»');if(!link)return;
+ if(!/^https?:\/\//i.test(link)){toast('الرابط غير صحيح');return}
+ putEvidence(critTitle,{name:'رابط شاهد',link:link,mime:'link',hasFile:false})}
+function putEvidence(critTitle,data){var id=uid('ev'),key=evKey(cur.empId,critTitle,cur.date)+'|'+id;
+ S.evidence[key]=Object.assign({id:id,empId:cur.empId,crit:critTitle,date:cur.date,upd:Date.now(),deleted:false,by:session.role==='manager'?'المدير':empName(session.empId)},data);
+ audit('شاهد بند',empName(cur.empId)+' — '+critTitle);cloudPush();renderEval();toast(evStatusText(evList(cur.empId,critTitle,cur.date).length))}
+$('evFile').addEventListener('change',function(){var files=Array.from(this.files||[]);if(!files.length||!pendingEv)return;
+ cur.empId=pendingEv.empId;cur.date=pendingEv.date;var crit=pendingEv.crit;
+ files.forEach(function(f){
+  if(f.type.indexOf('image/')===0){var img=new Image();img.onload=function(){var scale=Math.min(1,1150/Math.max(img.width,img.height));var cv=document.createElement('canvas');cv.width=img.width*scale;cv.height=img.height*scale;cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+   var data=cv.toDataURL('image/jpeg',.82),id=uid('evf');evFiles[id]={data:data,mime:'image/jpeg',name:f.name,dirty:true};putEvidence(crit,{name:f.name,mime:'image/jpeg',hasFile:true,fileId:id})};img.src=URL.createObjectURL(f)}
+  else{if(f.size>3500000){toast('«'+f.name+'» أكبر من 3.5 ميجا، ارفعه رابطاً من Drive');return}
+   var r=new FileReader();r.onload=function(){var id=uid('evf');evFiles[id]={data:r.result,mime:f.type||'application/octet-stream',name:f.name,dirty:true};putEvidence(crit,{name:f.name,mime:f.type||'application/octet-stream',hasFile:true,fileId:id})};r.readAsDataURL(f)}})});
+async function fetchEvFile(ev){if(!ev.fileId)return null;if(evFiles[ev.fileId])return evFiles[ev.fileId];
+ try{var r=await fetch(CLOUD.url+'/rest/v1/campaign_state?id=eq.shamly-eval-ev-'+ev.fileId+'&select=data',{headers:cloudHeaders()});var j=await r.json();
+  if(j&&j[0]){evFiles[ev.fileId]={data:j[0].data.img,mime:j[0].data.mime,name:j[0].data.name};saveLocal();return evFiles[ev.fileId]}}catch(e){}return null}
+async function viewEvidence(id){var ev=Object.keys(S.evidence).map(function(k){return S.evidence[k]}).filter(function(e){return e.id===id})[0];if(!ev)return;
+ if(ev.link){window.open(ev.link,'_blank','noopener');return}
+ toast('جارٍ جلب الشاهد…');var f=await fetchEvFile(ev);if(!f){toast('تعذر جلب ملف الشاهد');return}
+ var media=f.mime==='application/pdf'?'<iframe src="'+f.data+'" style="width:100%;height:65vh;border:0"></iframe>':(f.mime.indexOf('image/')===0?'<img src="'+f.data+'" style="width:100%;max-height:70vh;object-fit:contain">':'<p>ملف بصيغة '+esc(f.mime)+'</p><a class="btn blue" style="display:block;text-align:center" download="'+esc(f.name||ev.name||'شاهد')+'" href="'+f.data+'">⬇️ تنزيل / فتح الشاهد</a>');
+ showModal('<h2>شاهد: '+esc(ev.crit)+'</h2><p>'+esc(empName(ev.empId))+' • '+ev.date+' • '+hijri(ev.date)+'<br>رفعه: '+esc(ev.by||'')+'</p>'+media)}
+async function deleteEvidenceById(id){var ev=Object.keys(S.evidence).map(function(k){return S.evidence[k]}).filter(function(e){return e.id===id})[0];if(!ev)return;
+ if(!await confirmYN('حذف شاهد','حذف «'+esc(ev.name||'شاهد')+'» من بند «'+esc(ev.crit)+'»؟'))return;
+ ev.deleted=true;ev.upd=Date.now();audit('حذف شاهد',empName(ev.empId)+' — '+ev.crit);cloudPush();renderEval()}
+async function deleteEvidence(critTitle){if(!await confirmYN('حذف الشاهد','حذف شاهد بند «'+esc(critTitle)+'»؟'))return;
+ var key=evKey(cur.empId,critTitle,cur.date);if(S.evidence[key]){S.evidence[key].deleted=true;S.evidence[key].upd=Date.now()}
+ audit('حذف شاهد',empName(cur.empId)+' — '+critTitle);cloudPush();renderEval()}
+function initSig(){var cv=$('sig');if(!cv)return;var ctx=cv.getContext('2d');ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#0f172a';
+ if(cur.sig){var img=new Image();img.onload=function(){ctx.drawImage(img,0,0,cv.width,cv.height)};img.src=cur.sig}
+ var draw=false;function pos(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*cv.width/r.width,y:(t.clientY-r.top)*cv.height/r.height}}
+ function start(e){draw=true;var p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);e.preventDefault()}
+ function move(e){if(!draw)return;var p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();e.preventDefault()}
+ function end(){if(draw){draw=false;cur.sig=cv.toDataURL('image/png')}}
+ cv.addEventListener('mousedown',start);cv.addEventListener('mousemove',move);window.addEventListener('mouseup',end);
+ cv.addEventListener('touchstart',start,{passive:false});cv.addEventListener('touchmove',move,{passive:false});cv.addEventListener('touchend',end)}
+function clearSig(){cur.sig='';var cv=$('sig');if(cv)cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}
+function useManagerSig(){cur.sig=S.settings.managerSig;renderEval()}
+async function saveRecord(){var emp=empById(cur.empId),c=calc(emp);
+ if(c.done<c.all&&!await confirmYN('تقييم ناقص','رُصد '+c.done+' من '+c.all+' بنود فقط. حفظه ناقصاً؟'))return;
+ var existing=S.records.filter(function(r){return!r.deleted&&r.empId===emp.id&&r.date===cur.date})[0];
+ if(existing&&!await confirmYN('استبدال سجل','يوجد سجل محفوظ لـ'+esc(emp.name)+' بتاريخ '+cur.date+'. استبداله؟ سيُسجل الاستبدال في التدقيق.'))return;
+ var rec=existing||{id:uid('rec'),ref:makeRef(emp,cur.date)};
+ Object.assign(rec,{empId:emp.id,name:emp.name,job:emp.job,date:cur.date,scores:Object.assign({},cur.scores),level:cur.level,decision:cur.decision,sig:cur.sig,total:+c.total.toFixed(2),pct:+c.pct.toFixed(1),grade:c.grade,upd:Date.now(),deleted:false});
+ if(!existing)S.records.push(rec);audit(existing?'استبدال سجل':'حفظ سجل',emp.name+' — '+cur.date+' — '+rec.ref);cloudPush();toast('تم حفظ السجل ✓ '+rec.ref)}
+
+
+function renderEmployees(){var q=($('empQ')||{}).value||'';
+ $('tab-employees').innerHTML='<h2 style="margin-top:0">الموظفون والرموز السرية</h2><p class="small">كل موظف يختار اسمه وينشئ رقمه السري بنفسه عند أول دخول. دورك كمدير إعادة تعيين رقم من نسيه فقط، فينشئ رقماً جديداً بنفسه.</p><div class="row"><div class="fld"><label>بحث</label><input id="empQ" value="'+esc(q)+'" oninput="renderEmployees()" placeholder="اسم الموظف"></div></div>'+
+ '<div class="row" style="margin-top:10px"><div class="fld"><label>اسم موظف جديد</label><input id="newEmpName"></div><div class="fld"><label>الوظيفة</label><select id="newEmpJob">'+JOBS.map(function(j){return '<option>'+j+'</option>'}).join('')+'</select></div><button class="btn" onclick="addEmployee()">إضافة موظف</button></div>'+
+ activeEmps().filter(function(e){return!q||e.name.indexOf(q)>=0}).map(function(e){
+  return '<div class="rec"><strong>'+esc(e.name)+'</strong> — '+esc(e.job)+' '+(e.pinHash?'<span class="badge" style="background:#dcfce7;color:#166534">أنشأ رقمه السري</span>':'<span class="badge" style="background:#fef9c3;color:#854d0e">لم ينشئ رقمه بعد</span>')+
+  '<div class="row" style="margin-top:8px"><div class="fld"><label>الوظيفة</label><select onchange="setEmpJob(\''+e.id+'\',this.value)">'+JOBS.map(function(j){return '<option '+(j===e.job?'selected':'')+'>'+j+'</option>'}).join('')+'</select></div>'+
+  '<div class="fld"><label>رابط مجلد شواهد هذا الموظف في Drive (اختياري)</label><input value="'+esc(e.drive||'')+'" placeholder="https://drive.google.com/..." onchange="setEmpDrive(\''+e.id+'\',this.value)"></div>'+
+  (e.pinHash?'<button class="btn blue" onclick="resetEmpPin(\''+e.id+'\')">إعادة تعيين الرقم السري</button>':'<span class="small">ينشئ رقمه بنفسه عند أول دخول</span>')+'<button class="btn red" onclick="deleteEmployee(\''+e.id+'\')">حذف الموظف</button></div></div>'}).join('')}
+function addEmployee(){var n=$('newEmpName').value.trim();if(!n){toast('اكتب الاسم');return}
+ if(activeEmps().some(function(e){return e.name===n})){toast('الموظف موجود');return}
+ S.employees.push({id:uid('emp'),name:n,job:$('newEmpJob').value,drive:'',pinHash:'',upd:Date.now(),deleted:false});audit('إضافة موظف',n);cloudPush();renderEmployees()}
+function setEmpJob(id,j){var e=empById(id);e.job=j;e.upd=Date.now();audit('تغيير وظيفة',e.name+' — '+j);cloudPush()}
+function setEmpDrive(id,v){var e=empById(id);e.drive=v.trim();e.upd=Date.now();audit('رابط مجلد شواهد',e.name);cloudPush();toast('تم ربط مجلد الموظف')}
+async function resetEmpPin(id){var e=empById(id);if(!e||!e.pinHash)return;
+ if(!await confirmYN('إعادة تعيين الرقم السري','إلغاء رقم '+esc(e.name)+' السري الحالي؟ سينشئ رقماً جديداً بنفسه عند دخوله القادم.'))return;
+ e.pinHash='';e.upd=Date.now();audit('إعادة تعيين رقم سري موظف',e.name);cloudPush();renderEmployees();toast('تمت إعادة تعيين رقم '+e.name+'، ينشئ رقمه الجديد بنفسه عند الدخول')}
+async function deleteEmployee(id){var e=empById(id);if(!await confirmYN('حذف موظف','حذف '+esc(e.name)+' من القائمة؟ تبقى سجلاته وشواهده محفوظة.'))return;
+ e.deleted=true;e.upd=Date.now();audit('حذف موظف',e.name);cloudPush();renderEmployees()}
+function renderRecords(){var q=($('recQ')||{}).value||'',g=($('recGrade')||{}).value||'',d=($('recDate')||{}).value||'';
+ var recs=S.records.filter(function(r){return!r.deleted&&(!q||r.name.indexOf(q)>=0||(r.ref||'').indexOf(q)>=0)&&(!g||r.grade===g)&&(!d||r.date===d)}).sort(function(a,b){return b.date.localeCompare(a.date)});
+ $('tab-records').innerHTML='<h2 style="margin-top:0">السجلات ('+recs.length+')</h2><div class="row"><div class="fld"><label>بحث بالاسم أو الرقم المرجعي</label><input id="recQ" value="'+esc(q)+'" oninput="renderRecords()"></div>'+
+ '<div class="fld"><label>التقدير</label><select id="recGrade" onchange="renderRecords()"><option value="">الكل</option>'+['مثالي','تخطى التوقعات','وافق التوقعات','بحاجة إلى تطوير','غير مرضي','غير مكتمل'].map(function(x){return '<option '+(x===g?'selected':'')+'>'+x+'</option>'}).join('')+'</select></div>'+
+ '<div class="fld"><label>التاريخ</label><input id="recDate" type="date" value="'+d+'" onchange="renderRecords()"></div></div>'+
+ (recs.map(function(r){return '<div class="rec"><strong>'+esc(r.name)+'</strong> — '+esc(r.job)+'<br>'+r.date+' • '+hijri(r.date)+' • الدرجة '+(r.total!=null?r.total:'—')+'/5 • '+esc(r.grade||'')+'<br><span class="small">المرجع: '+esc(r.ref||'')+' • الاعتماد: '+esc(r.decision||'')+'</span><div class="row" style="margin-top:8px"><button class="btn blue" onclick="openRecord(\''+r.id+'\')">فتح</button><button class="btn red" onclick="deleteRecord(\''+r.id+'\')">حذف للمحذوفات</button></div></div>'}).join('')||'<p>لا سجلات مطابقة</p>')}
+function openRecord(id){var r=S.records.filter(function(x){return x.id===id})[0];if(!r)return;cur.empId=r.empId;cur.date=r.date;loadCurrent();showTab('eval')}
+async function deleteRecord(id){var r=S.records.filter(function(x){return x.id===id})[0];
+ if(!await confirmYN('حذف سجل','نقل سجل '+esc(r.name)+' بتاريخ '+r.date+' إلى المحذوفات؟'))return;
+ r.deleted=true;r.upd=Date.now();audit('حذف سجل',r.name+' — '+r.ref);cloudPush();renderRecords()}
+function renderTrash(){var recs=S.records.filter(function(r){return r.deleted});
+ $('tab-trash').innerHTML='<h2 style="margin-top:0">المحذوفات</h2>'+(recs.map(function(r){return '<div class="rec"><strong>'+esc(r.name)+'</strong> — '+r.date+' • '+esc(r.ref||'')+'<div class="row" style="margin-top:8px"><button class="btn" onclick="restoreRecord(\''+r.id+'\')">استعادة</button><button class="btn red" onclick="purgeRecord(\''+r.id+'\')">حذف نهائي</button></div></div>'}).join('')||'<p>المحذوفات فارغة</p>')}
+function restoreRecord(id){var r=S.records.filter(function(x){return x.id===id})[0];r.deleted=false;r.upd=Date.now();audit('استعادة سجل',r.name+' — '+r.ref);cloudPush();renderTrash()}
+async function purgeRecord(id){var r=S.records.filter(function(x){return x.id===id})[0];
+ if(!await confirmYN('حذف نهائي','حذف سجل '+esc(r.name)+' نهائياً ولا يمكن استعادته؟'))return;
+ S.records=S.records.filter(function(x){return x.id!==id});audit('حذف نهائي',r.name+' — '+r.ref);cloudPush();renderTrash()}
+function renderAudit(){$('tab-audit').innerHTML='<h2 style="margin-top:0">سجل التدقيق</h2>'+(S.audit.slice().reverse().map(function(a){return '<div class="rec">'+new Date(a.ts).toLocaleString('ar-SA')+' — <strong>'+esc(a.who)+'</strong>: '+esc(a.action)+' — '+esc(a.detail)+'</div>'}).join('')||'<p>لا عمليات بعد</p>')}
+function renderSettings(){var th=S.settings.thresholds;
+ $('tab-settings').innerHTML='<h2 style="margin-top:0">الإعدادات</h2>'+
+ '<h3>حدود التقدير (نسبة مئوية، قابلة لاعتماد المدير)</h3><div class="row">'+['مثالي من','تخطى التوقعات من','وافق التوقعات من','بحاجة إلى تطوير من'].map(function(l,i){return '<div class="fld"><label>'+l+'</label><input id="th'+i+'" type="number" min="0" max="100" value="'+th[i]+'"></div>'}).join('')+'<button class="btn" onclick="saveThresholds()">حفظ الحدود</button></div>'+
+ '<p class="small">الافتراضي: مثالي 90٪، تخطى 80٪، وافق 60٪، بحاجة 40٪، ودونها غير مرضي. عدّلها لاعتماد المقياس الرسمي المعتمد عندكم.</p>'+
+ '<h3>مجلد الشواهد العام في Drive (يظهر للمدير فقط)</h3><div class="row"><div class="fld"><input id="driveGeneral" value="'+esc(S.settings.driveGeneral||'')+'"></div><button class="btn" onclick="saveDriveGeneral()">حفظ الرابط</button></div>'+
+ '<p class="small">تنبيه خصوصية: راجع صلاحيات هذا المجلد في Drive واجعله مقيداً، فالتطبيق لا يغيّر صلاحيات Drive. مجلد كل موظف يُربط من صفحة الموظفين.</p>'+
+ '<h3>تغيير الرقم السري للمدير</h3><div class="row"><div class="fld"><input id="newMgrPin" type="password" inputmode="numeric" maxlength="8" placeholder="رقم سري جديد"></div><button class="btn blue" onclick="changeMgrPin()">تغيير</button></div>'+
+ '<h3>النسخ الاحتياطي</h3><div class="row"><button class="btn blue" onclick="exportBackup()">⬇️ تصدير نسخة JSON</button><button class="btn blue" onclick="document.getElementById(\'importFile\').click()">⬆️ استيراد نسخة</button><button class="btn gray" onclick="cloudPull().then(function(){toast(\'تمت المزامنة\');showTab(\'eval\')})">🔄 مزامنة الآن</button></div>'+
+ '<h3>تحديث التطبيق</h3><button class="btn red" onclick="applyUpdate()">🔄 تحديث قسري الآن</button><p class="small">الحماية بالرقم السري داخل التطبيق تنظيمية، وليست أماناً مصرفياً؛ لا تشارك رابط التطبيق والرموز إلا مع الموظفين المعنيين.</p>'}
+function saveThresholds(){var th=[0,1,2,3].map(function(i){return +$('th'+i).value});
+ if(th.some(function(x){return isNaN(x)||x<0||x>100})||!(th[0]>th[1]&&th[1]>th[2]&&th[2]>th[3])){toast('الحدود يجب أن تكون متناقصة بين 0 و100');return}
+ S.settings.thresholds=th;S.settings.upd=Date.now();audit('حدود التقدير',th.join('/'));cloudPush();toast('تم حفظ حدود التقدير')}
+function saveDriveGeneral(){S.settings.driveGeneral=$('driveGeneral').value.trim();S.settings.upd=Date.now();audit('رابط الشواهد العام','تحديث');cloudPush();toast('تم الحفظ')}
+async function changeMgrPin(){var pin=$('newMgrPin').value.trim();if(pin.length<4){toast('4 أرقام على الأقل');return}
+ S.settings.managerPinHash=await hashPin(pin);S.settings.upd=Date.now();audit('تغيير رقم المدير','');cloudPush();toast('تم تغيير رقم المدير السري')}
+function downloadBlob(blob,name){var isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent);
+ if(isIOS&&navigator.canShare){var f=new File([blob],name,{type:blob.type});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}}
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
+function exportBackup(){var payload={app:'shamly-eval',version:7,exportedAt:new Date().toISOString(),state:S};
+ downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),'نسخة-تقييم-الأداء.json');audit('تصدير نسخة','JSON');cloudPush()}
+$('importFile').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();
+ r.onload=async function(){try{var p=JSON.parse(r.result),st=p.state||p;
+  if(!st||!Array.isArray(st.employees)||!Array.isArray(st.records)||typeof st.evidence!=='object')throw 0;
+  st.employees.forEach(function(e){if(!e.id||!e.name||JOBS.indexOf(e.job)<0)throw 0});
+  st.records.forEach(function(x){if(!x.id||!x.empId||!/^\d{4}-\d{2}-\d{2}$/.test(x.date||''))throw 0});
+  if(!await confirmYN('استيراد نسخة','استيراد '+st.employees.length+' موظفاً و'+st.records.length+' سجلاً ودمجها مع الحالي دون حذف؟'))return;
+  mergeState(st);audit('استيراد نسخة',st.records.length+' سجل');cloudPush();toast('تم الاستيراد والدمج ✓');showTab('records');
+ }catch(e){toast('ملف الاستيراد غير صالح، لم يتغير شيء')}};r.readAsText(f);this.value=''});
+function reportData(){var emp=empById(cur.empId),c=calc(emp),crit=critFor(emp);
+ var rec=S.records.filter(function(r){return!r.deleted&&r.empId===emp.id&&r.date===cur.date})[0];
+ return{emp:emp,c:c,crit:crit,ref:rec?rec.ref:makeRef(emp,cur.date),level:cur.level||c.lvl}}
+function reportHTML(){var d=reportData(),emp=d.emp;
+ var rows=d.crit.map(function(x,i){var v=cur.scores[x.t],ev=getEv(emp.id,x.t,cur.date);
+  return '<tr><td>'+(i+1)+'</td><td>'+esc(x.t)+'</td><td>'+x.w+'%</td><td>'+(v||'—')+'</td><td>'+(v?LEVELS[v]:'غير مرصود')+'</td><td>'+(ev?'✓ مرفوع':'ناقص')+'</td></tr>'}).join('');
+ return '<div style="border:3px double #0f766e;padding:18px;background:#fff"><div style="text-align:center"><div>المملكة العربية السعودية — وزارة التعليم</div><div>إدارة تعليم حائل — قطاع الشملي — متوسطة اسبطر</div><h2 style="margin:6px">استمارة تقييم الأداء الوظيفي 1448هـ</h2></div>'+
+ '<table><tr><th>الموظف</th><td>'+esc(emp.name)+'</td><th>الوظيفة</th><td>'+esc(emp.job)+'</td></tr><tr><th>التاريخ</th><td>'+dayName(cur.date)+' '+cur.date+'<br>'+hijri(cur.date)+'</td><th>الرقم المرجعي</th><td>'+d.ref+'</td></tr>'+
+ '<tr><th>الدرجة</th><td>'+d.c.total.toFixed(2)+'/5 ('+d.c.pct.toFixed(1)+'%)</td><th>التقدير / المستوى</th><td>'+d.c.grade+(d.level?' — مستوى '+d.level+' '+LEVELS[d.level]:'')+'</td></tr></table>'+
+ '<table style="margin-top:10px"><tr><th>م</th><th>عنصر التقييم</th><th>الوزن</th><th>الدرجة</th><th>المستوى</th><th>الشاهد</th></tr>'+rows+'</table>'+
+ '<div class="row" style="margin-top:16px"><div class="fld">توقيع الموظف بالعلم<br><br>'+esc(emp.name)+'</div><div class="fld">اعتماد المدير: '+esc(cur.decision)+'<br>'+(cur.sig?'<img src="'+cur.sig+'" style="max-width:220px;max-height:80px">':'')+'<br>عياش الأسمر العنزي</div></div></div>'}
+function showReport(){showModal(reportHTML())}
+function printReport(){$('printArea').innerHTML=reportHTML();window.print()}
+function downloadExcel(){var d=reportData(),emp=d.emp;
+ var rows=d.crit.map(function(x,i){var v=cur.scores[x.t];return '<tr><td>'+(i+1)+'</td><td>'+esc(x.t)+'</td><td>'+x.w+'%</td><td>'+(v||'')+'</td><td>'+(v?LEVELS[v]:'غير مرصود')+'</td><td>'+(getEv(emp.id,x.t,cur.date)?'مرفوع':'ناقص')+'</td></tr>'}).join('');
+ var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body dir="rtl"><h2>تقييم الأداء — '+esc(emp.name)+'</h2><p>'+cur.date+' • '+hijri(cur.date)+' • '+d.ref+'</p><table border="1"><tr><th>م</th><th>عنصر التقييم</th><th>الوزن</th><th>الدرجة</th><th>المستوى</th><th>الشاهد</th></tr>'+rows+'</table><p>الدرجة '+d.c.total.toFixed(2)+'/5 — '+d.c.grade+'</p></body></html>';
+ downloadBlob(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),'تقييم-'+emp.name+'.xls');toast('تم تنزيل Excel مباشرة')}
+async function downloadPDF(){var d=reportData(),emp=d.emp,cv=document.createElement('canvas');cv.width=1240;cv.height=1754;var x=cv.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.strokeStyle='#0f766e';x.lineWidth=6;x.strokeRect(36,36,1168,1682);x.lineWidth=2;x.strokeRect(50,50,1140,1654);
+ x.fillStyle='#0f172a';x.textAlign='center';x.font='700 34px NaskhOfficial,serif';
+ x.fillText('المملكة العربية السعودية — وزارة التعليم',620,110);x.fillText('إدارة تعليم حائل — قطاع الشملي — متوسطة اسبطر',620,160);
+ x.font='700 48px NaskhOfficial,serif';x.fillStyle='#0f766e';x.fillText('استمارة تقييم الأداء الوظيفي 1448هـ',620,235);
+ x.fillStyle='#0f172a';x.font='700 32px NaskhOfficial,serif';x.textAlign='right';
+ x.fillText('الموظف: '+emp.name+' — '+emp.job,1140,310);
+ x.fillText('التاريخ: '+dayName(cur.date)+' '+cur.date+' — '+hijri(cur.date),1140,360);
+ x.fillText('الرقم المرجعي: '+d.ref,1140,410);
+ x.fillText('الدرجة: '+d.c.total.toFixed(2)+'/5 ('+d.c.pct.toFixed(1)+'%) — '+d.c.grade+(d.level?' — مستوى '+d.level:''),1140,460);
+ var y=530;x.font='700 28px NaskhOfficial,serif';
+ d.crit.forEach(function(crit,i){var v=cur.scores[crit.t];if(i%2===0){x.fillStyle='#f0fdfa';x.fillRect(70,y-38,1100,58)}
+  x.fillStyle='#0f172a';x.textAlign='right';x.fillText((i+1)+'. '+crit.t+' ('+crit.w+'%)',1140,y);
+  x.textAlign='left';x.fillText((v?v+' '+LEVELS[v]:'غير مرصود')+' • '+evStatusText(evList(emp.id,crit.t,cur.date).length),80,y);y+=62});
+ x.textAlign='right';x.font='700 32px NaskhOfficial,serif';
+ x.fillText('توقيع الموظف بالعلم: '+emp.name,1140,y+70);x.fillText('اعتماد المدير: '+cur.decision+' — عياش الأسمر العنزي',1140,y+190);
+ if(cur.sig){await new Promise(function(res){var img=new Image();img.onload=function(){x.drawImage(img,760,y+80,360,100);res()};img.onerror=res;img.src=cur.sig})}
+ var jpg=cv.toDataURL('image/jpeg',.92),bin=atob(jpg.split(',')[1]),bytes=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ var pdf=makeImagePDF(bytes,1240,1754);
+ downloadBlob(new Blob([pdf],{type:'application/pdf'}),'تقييم-الأداء-'+emp.name+'.pdf');toast('تم تنزيل PDF مباشرة')}
+function makeImagePDF(jpeg,w,h){var enc=new TextEncoder(),parts=[],offsets=[],pos=0;
+ function add(b){if(typeof b==='string')b=enc.encode(b);parts.push(b);pos+=b.length}
+ add('%PDF-1.4\n');var objs=[];
+ objs[1]='<< /Type /Catalog /Pages 2 0 R >>';objs[2]='<< /Type /Pages /Kids [3 0 R] /Count 1 >>';
+ objs[3]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>';
+ for(var n=1;n<=5;n++){offsets[n]=pos;add(n+' 0 obj\n');
+  if(n===4){add('<< /Type /XObject /Subtype /Image /Width '+w+' /Height '+h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n');add(jpeg);add('\nendstream\n')}
+  else if(n===5){var content='q 595 0 0 842 0 0 cm /Im Do Q';add('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream\n')}
+  else add(objs[n]+'\n');
+  add('endobj\n')}
+ var xref=pos;add('xref\n0 6\n0000000000 65535 f \n');
+ for(var m=1;m<=5;m++)add(String(offsets[m]).padStart(10,'0')+' 00000 n \n');
+ add('trailer << /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ var out=new Uint8Array(pos),o=0;parts.forEach(function(p){out.set(p,o);o+=p.length});return out}
+async function checkUpdate(){try{var r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});var t=await r.text();
+ var m=t.match(/APP_BUILD='(v\d+)'/);if(m&&m[1]!==APP_BUILD)$('updateBar').classList.remove('hidden')}catch(e){}}
+function applyUpdate(){if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.update()});setTimeout(function(){location.reload()},600)});else location.reload()}
+init();
+
+</script>
+</body></html>

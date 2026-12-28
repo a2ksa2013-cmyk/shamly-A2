@@ -40,7 +40,7 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding
 #toast{position:fixed;top:10px;right:10px;left:10px;z-index:80;text-align:center;pointer-events:none}
 #toast div{display:inline-block;background:#0f172a;color:#fff;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 #updateBar{background:#b91c1c;color:#fff;border-radius:12px;padding:10px;margin-top:8px;text-align:center;font-weight:700}
-.login{max-width:520px;margin:24px auto}.pin{font-size:30px;text-align:center;letter-spacing:8px}
+.login{max-width:520px;margin:24px auto}.pin{font-size:30px;text-align:center;letter-spacing:8px}.pinslots{display:flex;gap:6px;justify-content:center;direction:ltr;margin-top:6px}.pinslots span{width:34px;height:42px;border:2px solid #94a3b8;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#f8fafc;color:#0f766e}.pinslots span.on{border-color:#0f766e;background:#f0fdfa}
 canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;background:#fff;touch-action:none}
 .small{font-size:15px;color:#475569}.credit{text-align:center;color:#475569;font-size:14px;padding:10px}
 .rec{border:2px solid #e2e8f0;border-radius:12px;padding:10px;margin-top:8px}
@@ -56,10 +56,10 @@ canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;
 <section id="loginView" class="card login">
 <h2 style="margin-top:0">الدخول</h2>
 <div class="fld"><label>نوع الدخول</label><select id="loginRole" onchange="loginRoleChange()"><option value="manager">المدير — صلاحيات كاملة</option><option value="employee">موظف — إدخال شواهدي فقط</option></select></div>
-<div class="fld hidden" id="loginEmpWrap" style="margin-top:8px"><label>اسم الموظف</label><select id="loginEmp"></select></div>
-<div class="fld" style="margin-top:8px"><label id="pinLabel">الرقم السري</label><input id="loginPin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••"></div>
-<div class="fld hidden" id="pin2Wrap" style="margin-top:8px"><label>تأكيد الرقم السري الجديد للمدير</label><input id="loginPin2" class="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••"></div>
-<button class="btn" style="width:100%;margin-top:12px;font-size:20px" onclick="doLogin()">دخول</button>
+<div class="fld hidden" id="loginEmpWrap" style="margin-top:8px"><label>اسم الموظف</label><select id="loginEmp" onchange="loginRoleChange()"></select></div>
+<div class="fld" style="margin-top:8px"><label id="pinLabel">الرقم السري</label><input id="loginPin" class="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pinSlots" aria-hidden="true"></div></div>
+<div class="fld hidden" id="pin2Wrap" style="margin-top:8px"><label id="pin2Label">تأكيد الرقم السري الجديد</label><input id="loginPin2" class="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" oninput="pinSlots()"><div class="pinslots" id="pin2Slots" aria-hidden="true"></div></div>
+<button class="btn" id="loginBtn" style="width:100%;margin-top:12px;font-size:20px" onclick="doLogin()">دخول</button>
 <p class="small" id="loginHint"></p>
 </section>
 
@@ -79,7 +79,7 @@ canvas#sig{width:100%;height:110px;border:2px dashed #94a3b8;border-radius:10px;
 <input type="file" id="evFile" class="hidden" multiple>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json">
 <script>
-var APP_BUILD='v7';
+var APP_BUILD='v8';
 var CLOUD={url:'https://jyexrwgjhepcrgnmicak.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5ZXhyd2dqaGVwY3Jnbm1pY2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTIzMDYsImV4cCI6MjExMzcyODMwNn0.mybqZasZ0D-MR7Y5lcQBHfrBnw7ljT-23aTvvbowM-4',row:'shamly-eval'};
 var JOBS=['مدير','وكيل','وكيل مكلف','موجه طلابي','رائد نشاط','معلم','محضر مختبر','مساعد إداري'];
 var DEFAULT_EMP=[['ممدوح مفرح العنزي','وكيل مكلف'],['سليمان عوض العنزي','موجه طلابي'],['سلمان مبارك العنزي','معلم'],['متعب فريح العنزي','معلم'],['لافي محمد الحربي','معلم'],['ابراهيم سالم المتعاني','معلم'],['محمد ثفيل العنزي','معلم'],['عطا الله مطر المعاشي','معلم'],['تركي سالم الشمري','معلم'],['عبدالغني حسن الجهني','معلم'],['عبدالمهيمن نايف الشمري','معلم'],['فهد خليفة العنزي','معلم'],['ماجد عيد الشمري','معلم'],['محمد فرحان العنزي','معلم'],['عياش الاسمر العنزي','مدير']];
@@ -104,7 +104,7 @@ function toast(t){$('toast').innerHTML='<div>'+esc(t)+'</div>';setTimeout(functi
 function confirmYN(title,body){return new Promise(function(res){$('modalBox').innerHTML='<h2>'+esc(title)+'</h2><div>'+body+'</div><div class="yn"><button class="btn" id="ynYes">نعم</button><button class="btn red" id="ynNo">لا</button></div>';$('modal').classList.remove('hidden');$('ynYes').onclick=function(){$('modal').classList.add('hidden');res(true)};$('ynNo').onclick=function(){$('modal').classList.add('hidden');res(false)}})}
 function showModal(html){$('modalBox').innerHTML=html+'<button class="btn gray" style="width:100%;margin-top:12px" onclick="document.getElementById(\'modal\').classList.add(\'hidden\')">إغلاق</button>';$('modal').classList.remove('hidden')}
 async function hashPin(pin){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('shamly-eval:'+pin));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){var h=0;for(var i=0;i<pin.length;i++)h=(h*31+pin.charCodeAt(i))>>>0;return 'h'+h}}
-function defaultState(){return{v:7,employees:DEFAULT_EMP.map(function(e,i){return{id:'emp'+(i+1),name:e[0],job:e[1],drive:'',pinHash:'',upd:1,deleted:false}}),records:[],evidence:{},audit:[],settings:{thresholds:[90,80,60,40],managerPinHash:'',driveGeneral:'https://drive.google.com/drive/folders/1SGZsYK84aczU_EEVdhMIwfwhWKwTSCWo',managerSig:'',upd:1}}}
+function defaultState(){return{v:8,employees:DEFAULT_EMP.map(function(e,i){return{id:'emp'+(i+1),name:e[0],job:e[1],drive:'',pinHash:'',upd:1,deleted:false}}),records:[],evidence:{},audit:[],settings:{thresholds:[90,80,60,40],managerPinHash:'',driveGeneral:'https://drive.google.com/drive/folders/1SGZsYK84aczU_EEVdhMIwfwhWKwTSCWo',managerSig:'',upd:1}}}
 function audit(action,detail){S.audit.push({id:uid('a'),ts:Date.now(),who:session?(session.role==='manager'?'المدير':empName(session.empId)):'النظام',action:action,detail:detail});if(S.audit.length>500)S.audit=S.audit.slice(-500)}
 function empById(id){return S.employees.filter(function(e){return e.id===id})[0]}function empName(id){var e=empById(id);return e?e.name:'—'}
 function activeEmps(){return S.employees.filter(function(e){return!e.deleted})}
@@ -139,10 +139,16 @@ async function init(){try{S=JSON.parse(localStorage.getItem('shamly_eval_v7')||'
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 }
 function renderLogin(){$('loginEmp').innerHTML=activeEmps().map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' — '+esc(e.job)+'</option>'}).join('');loginRoleChange()}
+function pinSlots(){[['loginPin','pinSlots'],['loginPin2','pin2Slots']].forEach(function(p){var v=$(p[0]).value.replace(/\D/g,'');$(p[0]).value=v;var n=Math.max(4,Math.min(8,v.length||4));var h='';for(var i=0;i<n;i++)h+='<span class="'+(i<v.length?'on':'')+'">'+(i<v.length?'●':'')+'</span>';$(p[1]).innerHTML=h})}
 function loginRoleChange(){var role=$('loginRole').value;$('loginEmpWrap').classList.toggle('hidden',role!=='employee');
- var needSetup=role==='manager'&&!S.settings.managerPinHash;
- $('pin2Wrap').classList.toggle('hidden',!needSetup);$('pinLabel').textContent=needSetup?'أنشئ الرقم السري للمدير (4 أرقام على الأقل)':'الرقم السري';
- $('loginHint').textContent=role==='employee'?'الموظف يدخل باسمه ورقمه السري لفتح ملفه وإدخال شواهده فقط. إن لم يكن لك رقم سري فاطلبه من المدير.':'المدير له الصلاحيات كاملة.'}
+ var emp=role==='employee'?empById($('loginEmp').value):null;
+ var needSetup=(role==='manager'&&!S.settings.managerPinHash)||(role==='employee'&&emp&&!emp.pinHash);
+ $('pin2Wrap').classList.toggle('hidden',!needSetup);
+ $('pinLabel').textContent=needSetup?(role==='manager'?'أنشئ الرقم السري للمدير (4 أرقام على الأقل)':'أنشئ رقمك السري بنفسك (4 أرقام على الأقل)'):'الرقم السري';
+ $('pin2Label').textContent='تأكيد الرقم السري الجديد';
+ $('loginBtn').textContent=needSetup?'إنشاء الرقم السري والدخول':'دخول';
+ $('loginHint').textContent=role==='employee'?(needSetup?'أنت تختار اسمك وتنشئ رقمك السري بنفسك عند أول دخول، ثم تدخل به لملفك وشواهدك فقط. احفظ رقمك، وإن نسيته فاطلب من المدير إعادة تعيينه.':'ادخل برقمك السري الذي أنشأته بنفسك لفتح ملفك وإدخال شواهدك فقط. إن نسيته فاطلب من المدير إعادة تعيينه.'):'المدير له الصلاحيات كاملة.';
+ pinSlots()}
 async function doLogin(){var pin=$('loginPin').value.trim();if(pin.length<4){toast('الرقم السري 4 أرقام على الأقل');return}
  var role=$('loginRole').value,h=await hashPin(pin);
  if(role==='manager'){if(!S.settings.managerPinHash){if(pin!==$('loginPin2').value.trim()){toast('تأكيد الرقم السري غير مطابق');return}
@@ -150,7 +156,8 @@ async function doLogin(){var pin=$('loginPin').value.trim();if(pin.length<4){toa
   else if(h!==S.settings.managerPinHash){toast('الرقم السري غير صحيح');return}
   session={role:'manager'}}
  else{var emp=empById($('loginEmp').value);if(!emp){toast('اختر اسمك');return}
-  if(!emp.pinHash){toast('لم يُضبط رقمك السري بعد، اطلبه من المدير');return}
+  if(!emp.pinHash){if(pin!==$('loginPin2').value.trim()){toast('تأكيد الرقم السري غير مطابق');return}
+   emp.pinHash=h;emp.upd=Date.now();audit('إنشاء موظف رقمه السري بنفسه',emp.name);cloudPush();toast('تم إنشاء رقمك السري ✓ احفظه لدخولك القادم')}
   if(h!==emp.pinHash){toast('الرقم السري غير صحيح');return}
   session={role:'employee',empId:emp.id}}
  sessionStorage.setItem('shamly_session',JSON.stringify(session));enterApp()}
@@ -258,21 +265,21 @@ async function saveRecord(){var emp=empById(cur.empId),c=calc(emp);
 
 
 function renderEmployees(){var q=($('empQ')||{}).value||'';
- $('tab-employees').innerHTML='<h2 style="margin-top:0">الموظفون والرموز السرية</h2><div class="row"><div class="fld"><label>بحث</label><input id="empQ" value="'+esc(q)+'" oninput="renderEmployees()" placeholder="اسم الموظف"></div></div>'+
+ $('tab-employees').innerHTML='<h2 style="margin-top:0">الموظفون والرموز السرية</h2><p class="small">كل موظف يختار اسمه وينشئ رقمه السري بنفسه عند أول دخول. دورك كمدير إعادة تعيين رقم من نسيه فقط، فينشئ رقماً جديداً بنفسه.</p><div class="row"><div class="fld"><label>بحث</label><input id="empQ" value="'+esc(q)+'" oninput="renderEmployees()" placeholder="اسم الموظف"></div></div>'+
  '<div class="row" style="margin-top:10px"><div class="fld"><label>اسم موظف جديد</label><input id="newEmpName"></div><div class="fld"><label>الوظيفة</label><select id="newEmpJob">'+JOBS.map(function(j){return '<option>'+j+'</option>'}).join('')+'</select></div><button class="btn" onclick="addEmployee()">إضافة موظف</button></div>'+
  activeEmps().filter(function(e){return!q||e.name.indexOf(q)>=0}).map(function(e){
-  return '<div class="rec"><strong>'+esc(e.name)+'</strong> — '+esc(e.job)+' '+(e.pinHash?'<span class="badge" style="background:#dcfce7;color:#166534">له رقم سري</span>':'<span class="badge" style="background:#fee2e2;color:#991b1b">بلا رقم سري</span>')+
+  return '<div class="rec"><strong>'+esc(e.name)+'</strong> — '+esc(e.job)+' '+(e.pinHash?'<span class="badge" style="background:#dcfce7;color:#166534">أنشأ رقمه السري</span>':'<span class="badge" style="background:#fef9c3;color:#854d0e">لم ينشئ رقمه بعد</span>')+
   '<div class="row" style="margin-top:8px"><div class="fld"><label>الوظيفة</label><select onchange="setEmpJob(\''+e.id+'\',this.value)">'+JOBS.map(function(j){return '<option '+(j===e.job?'selected':'')+'>'+j+'</option>'}).join('')+'</select></div>'+
   '<div class="fld"><label>رابط مجلد شواهد هذا الموظف في Drive (اختياري)</label><input value="'+esc(e.drive||'')+'" placeholder="https://drive.google.com/..." onchange="setEmpDrive(\''+e.id+'\',this.value)"></div>'+
-  '<div class="fld"><label>رقم سري جديد للموظف</label><input id="pin-'+e.id+'" type="password" inputmode="numeric" maxlength="8" placeholder="4 أرقام على الأقل"></div>'+
-  '<button class="btn blue" onclick="setEmpPin(\''+e.id+'\')">ضبط الرقم السري</button><button class="btn red" onclick="deleteEmployee(\''+e.id+'\')">حذف الموظف</button></div></div>'}).join('')}
+  (e.pinHash?'<button class="btn blue" onclick="resetEmpPin(\''+e.id+'\')">إعادة تعيين الرقم السري</button>':'<span class="small">ينشئ رقمه بنفسه عند أول دخول</span>')+'<button class="btn red" onclick="deleteEmployee(\''+e.id+'\')">حذف الموظف</button></div></div>'}).join('')}
 function addEmployee(){var n=$('newEmpName').value.trim();if(!n){toast('اكتب الاسم');return}
  if(activeEmps().some(function(e){return e.name===n})){toast('الموظف موجود');return}
  S.employees.push({id:uid('emp'),name:n,job:$('newEmpJob').value,drive:'',pinHash:'',upd:Date.now(),deleted:false});audit('إضافة موظف',n);cloudPush();renderEmployees()}
 function setEmpJob(id,j){var e=empById(id);e.job=j;e.upd=Date.now();audit('تغيير وظيفة',e.name+' — '+j);cloudPush()}
 function setEmpDrive(id,v){var e=empById(id);e.drive=v.trim();e.upd=Date.now();audit('رابط مجلد شواهد',e.name);cloudPush();toast('تم ربط مجلد الموظف')}
-async function setEmpPin(id){var pin=$('pin-'+id).value.trim();if(pin.length<4){toast('الرقم السري 4 أرقام على الأقل');return}
- var e=empById(id);e.pinHash=await hashPin(pin);e.upd=Date.now();audit('ضبط رقم سري موظف',e.name);cloudPush();renderEmployees();toast('تم ضبط رقم '+e.name+' السري، سلّمه له بنفسك')}
+async function resetEmpPin(id){var e=empById(id);if(!e||!e.pinHash)return;
+ if(!await confirmYN('إعادة تعيين الرقم السري','إلغاء رقم '+esc(e.name)+' السري الحالي؟ سينشئ رقماً جديداً بنفسه عند دخوله القادم.'))return;
+ e.pinHash='';e.upd=Date.now();audit('إعادة تعيين رقم سري موظف',e.name);cloudPush();renderEmployees();toast('تمت إعادة تعيين رقم '+e.name+'، ينشئ رقمه الجديد بنفسه عند الدخول')}
 async function deleteEmployee(id){var e=empById(id);if(!await confirmYN('حذف موظف','حذف '+esc(e.name)+' من القائمة؟ تبقى سجلاته وشواهده محفوظة.'))return;
  e.deleted=true;e.upd=Date.now();audit('حذف موظف',e.name);cloudPush();renderEmployees()}
 function renderRecords(){var q=($('recQ')||{}).value||'',g=($('recGrade')||{}).value||'',d=($('recDate')||{}).value||'';
