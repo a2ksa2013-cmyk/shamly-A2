@@ -78,7 +78,7 @@ input,select,textarea{padding:3px 6px;border:1px solid #cbd5e1;border-radius:0 0
 .ev .st{padding:2px 7px;font-size:11px;white-space:nowrap}
 .ev .btn{padding:3px 7px;min-height:28px;font-size:11.5px;white-space:nowrap}
 canvas#sig{height:52px;border-width:1px;border-radius:6px}
-.small{font-size:11.5px}.credit{font-size:10.5px;padding:2px;flex-shrink:0}
+.small{font-size:11.5px}.credit{font-size:10.5px;padding:2px;flex-shrink:0;white-space:nowrap}
 .rec{padding:6px;margin-top:5px;border-radius:8px}
 table th,table td{padding:3px 5px;font-size:12px}
 .modal .box{padding:12px}.yn button{font-size:18px;padding:10px}
@@ -129,14 +129,14 @@ canvas#sig{height:40px}
 <section id="tab-audit" class="card hidden"></section>
 <section id="tab-settings" class="card hidden"></section>
 </div>
-<div class="credit">إعداد وتصميم عياش الأسمر العياش</div>
+<div class="credit">إعداد وتصميم مدير متوسطة اسبطر عياش الأسمر العنزي</div>
 </div>
 <div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
 <div id="printArea"></div>
 <input type="file" id="evFile" class="hidden" multiple>
 <input type="file" id="importFile" class="hidden" accept=".json,application/json">
 <script>
-var APP_BUILD='v10';
+var APP_BUILD='v11';
 var CLOUD={url:'https://jyexrwgjhepcrgnmicak.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5ZXhyd2dqaGVwY3Jnbm1pY2FrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTIzMDYsImV4cCI6MjExMzcyODMwNn0.mybqZasZ0D-MR7Y5lcQBHfrBnw7ljT-23aTvvbowM-4',row:'shamly-eval'};
 var JOBS=['مدير','وكيل','وكيل مكلف','موجه طلابي','رائد نشاط','معلم','محضر مختبر','مساعد إداري'];
 var DEFAULT_EMP=[['ممدوح مفرح العنزي','وكيل مكلف'],['سليمان عوض العنزي','موجه طلابي'],['سلمان مبارك العنزي','معلم'],['متعب فريح العنزي','معلم'],['لافي محمد الحربي','معلم'],['ابراهيم سالم المتعاني','معلم'],['محمد ثفيل العنزي','معلم'],['عطا الله مطر المعاشي','معلم'],['تركي سالم الشمري','معلم'],['عبدالغني حسن الجهني','معلم'],['عبدالمهيمن نايف الشمري','معلم'],['فهد خليفة العنزي','معلم'],['ماجد عيد الشمري','معلم'],['محمد فرحان العنزي','معلم'],['عياش الاسمر العنزي','مدير']];
